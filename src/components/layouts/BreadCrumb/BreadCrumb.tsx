@@ -25,7 +25,7 @@ const BreadCrumb = (props: PropsToBreadcrumb) => {
 
   // When rendering the elements, the last item can contain some text before the name
   return (
-    <Breadcrumb className={props.className}>
+    <Breadcrumb className={props.className} data-cy="breadcrumb">
       {pagesVisited.map((page, idx) =>
         idx === 0 || !page.isActive ? (
           <BreadcrumbItem
@@ -36,6 +36,7 @@ const BreadCrumb = (props: PropsToBreadcrumb) => {
                 to={page.url}
                 className={className}
                 aria-current={ariaCurrent}
+                data-cy="breadcrumb-link"
               >
                 {page.name}
               </Link>
