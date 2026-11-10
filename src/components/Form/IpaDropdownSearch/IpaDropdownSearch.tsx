@@ -17,6 +17,7 @@ import {
   getParamProperties,
 } from "src/utils/ipaObjectUtils";
 import { updateIpaObject } from "src/utils/ipaObjectUtils";
+import { NO_SELECTION_OPTION } from "src/utils/constUtils";
 
 export interface IPAParamDefinitionDropdown extends IPAParamDefinition {
   dataCy: string;
@@ -27,6 +28,12 @@ export interface IPAParamDefinitionDropdown extends IPAParamDefinition {
   ariaLabelledBy?: string;
   onSearch: (value: string) => void;
   ipaObject?: Record<string, unknown>;
+  /**
+   * Adds an entry that clears the selection, for optional attributes that the
+   * user has to be able to unset again. Off by default, so the dropdowns that
+   * expect a value to always be picked are unaffected.
+   */
+  allowEmpty?: boolean;
 }
 
 const IpaDropdownSearch = (props: IPAParamDefinitionDropdown) => {
@@ -73,7 +80,7 @@ const IpaDropdownSearch = (props: IPAParamDefinitionDropdown) => {
           onClick={onToggleClick}
           isExpanded={isOpen}
         >
-          {value}
+          {value || (props.allowEmpty && NO_SELECTION_OPTION)}
         </MenuToggle>
       )}
       ouiaId="BasicDropdown"
@@ -99,6 +106,15 @@ const IpaDropdownSearch = (props: IPAParamDefinitionDropdown) => {
       </MenuSearch>
       <Divider />
       <DropdownList>
+        {props.allowEmpty && value !== "" && (
+          <DropdownItem
+            data-cy={props.dataCy + "-dropdown-empty"}
+            value=""
+            key="empty-option"
+          >
+            {NO_SELECTION_OPTION}
+          </DropdownItem>
+        )}
         {options.map((option, index) => (
           <DropdownItem
             data-cy={props.dataCy + "-dropdown-" + option}
