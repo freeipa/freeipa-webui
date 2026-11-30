@@ -39,7 +39,7 @@ import KrbTicketPolicy from "src/pages/KrbTicketPolicy/KrbTicketPolicy";
 import UserGroupsTabs from "src/pages/UserGroups/UserGroupsTabs";
 import HostGroupsTabs from "src/pages/HostGroups/HostGroupsTabs";
 import IDViewsTabs from "src/pages/IDViews/IDViewsTabs";
-import LoginMainPage from "src/pages/Login/LoginMainPage";
+import OidcAutoLogin from "src/pages/Login/OidcAutoLogin";
 import NetgroupsTabs from "src/pages/Netgroups/NetgroupsTabs";
 import HBACServicesTabs from "src/pages/HBACServices/HBACServicesTabs";
 import HBACRulesTabs from "src/pages/HBACRules/HBACRulesTabs";
@@ -781,7 +781,7 @@ export const AppRoutes = (): React.ReactElement => {
         </>
       ) : (
         <>
-          <Route path="login" element={<LoginMainPage />} />
+          <Route path="login" element={<OidcAutoLogin />} />
           <Route path="reset-password">
             <Route path=":uid" element={<ResetPasswordPage />} />
           </Route>

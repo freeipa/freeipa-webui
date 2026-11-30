@@ -37,8 +37,6 @@ import { useAppDispatch, useAppSelector } from "src/store/hooks";
 import { useLocation, useNavigate } from "react-router";
 import { Link } from "react-router";
 import { LoginPage } from "./LoginPage";
-// Layouts
-import DataSpinner from "src/components/layouts/DataSpinner";
 // OIDC
 import { initiateOidcLogin } from "src/utils/oidcUtils";
 
@@ -46,11 +44,14 @@ interface StateFromSyncOtpPage {
   alertMessage: string;
 }
 
-const LoginMainPage = () => {
+interface PropsToLoginMainPage {
+  oidcError: string | null;
+}
+
+const LoginMainPage = ({ oidcError }: PropsToLoginMainPage) => {
   // Redux
   const dispatch = useAppDispatch();
   const ahdapaAvailable = useAppSelector((state) => state.ahdapa.available);
-  const ahdapaProbed = useAppSelector((state) => state.ahdapa.probed);
 
   // Navigate
   const navigate = useNavigate();
@@ -71,16 +72,6 @@ const LoginMainPage = () => {
       );
     }
   }, [location.state]);
-
-  // Show OIDC errors from the callback.
-  // useState (not useMemo): React StrictMode calls useMemo twice and keeps the
-  // second result, which would be null after the first call already removed the
-  // item from sessionStorage.
-  const [oidcError] = React.useState(() => {
-    const err = sessionStorage.getItem("oidc_login_error");
-    if (err) sessionStorage.removeItem("oidc_login_error");
-    return err;
-  });
 
   const [showHelperText, setShowHelperText] = React.useState(!!oidcError);
   const [username, setUsername] = React.useState("");
@@ -123,41 +114,28 @@ const LoginMainPage = () => {
 
   const oidcUnavailable = !oidcConfig && oidcConfigError;
 
-  // OIDC PKCE login when ahdapa is available, or Kerberos auto-login as fallback.
-  // Wait for the ahdapa probe to complete before choosing the login method.
-  // After explicit logout (isKerberosDisabled), show the login page instead of
-  // auto-redirecting — SPNEGO or an existing ahdapa session would re-login
-  // immediately, defeating the logout.
+  // Kerberos (SPNEGO) auto-login when ahdapa is not deployed; with ahdapa,
+  // OidcAutoLogin handles automatic login. After an explicit logout
+  // (isKerberosDisabled), show the form: SPNEGO would log straight back in.
   React.useEffect(() => {
-    if (!ahdapaProbed || isKerberosDisabled || oidcError) {
+    if (ahdapaAvailable || isKerberosDisabled || oidcError) {
       return;
     }
-    if (ahdapaAvailable) {
-      if (oidcConfig) {
-        initiateOidcLogin(oidcConfig);
-      }
-      return;
-    }
-    if (!username) {
-      onKrbLogin().then((response) => {
-        if ("error" in response) {
-          const receivedError = response.error as MetaResponse;
-          const status = receivedError.response?.status;
-          const wwwAuthenticateHeader =
-            receivedError.response?.headers.get("www-authenticate");
+    onKrbLogin().then((response) => {
+      if ("error" in response) {
+        const receivedError = response.error as MetaResponse;
+        const status = receivedError.response?.status;
+        const wwwAuthenticateHeader =
+          receivedError.response?.headers.get("www-authenticate");
 
-          if (
-            status === 200 &&
-            wwwAuthenticateHeader?.startsWith("Negotiate")
-          ) {
-            onSuccessLogin();
-          } else {
-            setErrorMessage("Authentication with Kerberos failed");
-          }
+        if (status === 200 && wwwAuthenticateHeader?.startsWith("Negotiate")) {
+          onSuccessLogin();
+        } else {
+          setErrorMessage("Authentication with Kerberos failed");
         }
-      });
-    }
-  }, [ahdapaProbed, ahdapaAvailable, isKerberosDisabled, oidcConfig]);
+      }
+    });
+  }, []);
 
   // Handling API errors
   const [showErrorModal, setShowErrorModal] = React.useState(false);
@@ -463,16 +441,6 @@ const LoginMainPage = () => {
       </ListItem>
     </List>
   );
-
-  if (
-    ahdapaProbed &&
-    ahdapaAvailable &&
-    !isKerberosDisabled &&
-    !oidcUnavailable &&
-    !oidcError
-  ) {
-    return <DataSpinner />;
-  }
 
   return (
     <LoginPage
