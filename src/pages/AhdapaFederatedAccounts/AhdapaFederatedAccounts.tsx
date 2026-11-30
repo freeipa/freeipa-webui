@@ -165,6 +165,7 @@ const AhdapaFederatedAccounts = () => {
       );
     }
     clearSelection();
+    refetch();
   };
 
   // Add modal handlers
@@ -196,6 +197,7 @@ const AhdapaFederatedAccounts = () => {
           variant: "success",
         })
       );
+      refetch();
       closeAddModal();
     } catch {
       dispatch(

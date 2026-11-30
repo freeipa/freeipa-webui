@@ -141,6 +141,7 @@ const AhdapaScopes = () => {
       );
     }
     clearSelection();
+    refetch();
   };
 
   // Toolbar items

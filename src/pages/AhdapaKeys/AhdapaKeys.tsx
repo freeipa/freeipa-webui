@@ -74,6 +74,7 @@ const AhdapaKeys = () => {
   const onRotateKey = async () => {
     try {
       await rotateKey().unwrap();
+      refetch();
       dispatch(
         addAlert({
           name: "rotate-key-success",

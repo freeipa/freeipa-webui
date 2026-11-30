@@ -18,16 +18,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     listAhdapaClients: build.query<AhdapaClient[], void>({
       query: () => ({ url: "/api/admin/clients" }),
-      providesTags: ["AhdapaClients"],
     }),
 
     getAhdapaClient: build.query<AhdapaClient, string>({
       query: (clientId) => ({
         url: `/api/admin/clients/${encodeURIComponent(clientId)}`,
       }),
-      providesTags: (_result, _error, clientId) => [
-        { type: "AhdapaClient", id: clientId },
-      ],
     }),
 
     createAhdapaClient: build.mutation<AhdapaClient, AhdapaCreateClientRequest>(
@@ -37,7 +33,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
           method: "POST",
           body,
         }),
-        invalidatesTags: ["AhdapaClients"],
       }
     ),
 
@@ -50,10 +45,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: (_result, _error, { clientId }) => [
-        "AhdapaClients",
-        { type: "AhdapaClient", id: clientId },
-      ],
     }),
 
     deleteAhdapaClient: build.mutation<void, string>({
@@ -61,7 +52,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/clients/${encodeURIComponent(clientId)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaClients"],
     }),
 
     deleteAhdapaClients: build.mutation<void, string[]>({
@@ -77,7 +67,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         }
         return { data: undefined };
       },
-      invalidatesTags: ["AhdapaClients"],
     }),
   }),
   overrideExisting: false,

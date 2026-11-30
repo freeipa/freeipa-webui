@@ -13,7 +13,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     listAhdapaScopes: build.query<AhdapaScopeDefinition[], void>({
       query: () => ({ url: "/api/admin/scopes" }),
-      providesTags: ["AhdapaScopes"],
     }),
 
     updateAhdapaScope: build.mutation<
@@ -25,7 +24,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: ["AhdapaScopes"],
     }),
 
     deleteAhdapaScope: build.mutation<void, string>({
@@ -33,7 +31,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/scopes/${encodeURIComponent(name)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaScopes"],
     }),
   }),
   overrideExisting: false,

@@ -34,16 +34,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
     // ── Entries ──
     listAhdapaSpiffeEntries: build.query<AhdapaSpiffeEntry[], void>({
       query: () => ({ url: "/api/admin/spiffe/entries" }),
-      providesTags: ["AhdapaSpiffeEntries"],
     }),
 
     getAhdapaSpiffeEntry: build.query<AhdapaSpiffeEntry, string>({
       query: (id) => ({
         url: `/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
       }),
-      providesTags: (_result, _error, id) => [
-        { type: "AhdapaSpiffeEntry", id },
-      ],
     }),
 
     createAhdapaSpiffeEntry: build.mutation<
@@ -55,7 +51,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["AhdapaSpiffeEntries"],
     }),
 
     updateAhdapaSpiffeEntry: build.mutation<
@@ -67,10 +62,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: (_result, _error, { id }) => [
-        "AhdapaSpiffeEntries",
-        { type: "AhdapaSpiffeEntry", id },
-      ],
     }),
 
     deleteAhdapaSpiffeEntry: build.mutation<void, string>({
@@ -78,13 +69,11 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaSpiffeEntries"],
     }),
 
     // ── Status ──
     getAhdapaSpiffeStatus: build.query<AhdapaSpiffeStatus, void>({
       query: () => ({ url: "/api/admin/spiffe/status" }),
-      providesTags: ["AhdapaSpiffeStatus"],
     }),
 
     // ── Federation Relationships ──
@@ -93,7 +82,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
       void
     >({
       query: () => ({ url: "/api/admin/spiffe/federation" }),
-      providesTags: ["AhdapaSpiffeFederation"],
     }),
 
     createAhdapaSpiffeFederation: build.mutation<
@@ -105,7 +93,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["AhdapaSpiffeFederation"],
     }),
 
     deleteAhdapaSpiffeFederation: build.mutation<void, string>({
@@ -113,7 +100,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/spiffe/federation/${encodeURIComponent(trustDomain)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaSpiffeFederation"],
     }),
 
     // ── Lookups ──

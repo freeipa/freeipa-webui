@@ -132,6 +132,7 @@ const AhdapaClients = () => {
         })
       );
     }
+    refetch();
   };
 
   // Toolbar items

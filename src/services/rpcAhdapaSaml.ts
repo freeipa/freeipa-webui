@@ -18,16 +18,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
     // ── SAML2 Service Providers ──
     listAhdapaSaml2Sps: build.query<AhdapaSaml2Sp[], void>({
       query: () => ({ url: "/api/admin/saml2/sp" }),
-      providesTags: ["AhdapaSaml2Sps"],
     }),
 
     getAhdapaSaml2Sp: build.query<AhdapaSaml2Sp, string>({
       query: (entityId) => ({
         url: `/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
       }),
-      providesTags: (_result, _error, entityId) => [
-        { type: "AhdapaSaml2Sp", id: entityId },
-      ],
     }),
 
     createAhdapaSaml2Sp: build.mutation<
@@ -39,7 +35,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["AhdapaSaml2Sps"],
     }),
 
     updateAhdapaSaml2Sp: build.mutation<
@@ -51,10 +46,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: (_result, _error, { entityId }) => [
-        "AhdapaSaml2Sps",
-        { type: "AhdapaSaml2Sp", id: entityId },
-      ],
     }),
 
     deleteAhdapaSaml2Sp: build.mutation<void, string>({
@@ -62,22 +53,17 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaSaml2Sps"],
     }),
 
     // ── SAML2 Upstream IdPs ──
     listAhdapaSaml2Idps: build.query<AhdapaSaml2Idp[], void>({
       query: () => ({ url: "/api/admin/saml2/idp" }),
-      providesTags: ["AhdapaSaml2Idps"],
     }),
 
     getAhdapaSaml2Idp: build.query<AhdapaSaml2Idp, string>({
       query: (localId) => ({
         url: `/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
       }),
-      providesTags: (_result, _error, localId) => [
-        { type: "AhdapaSaml2Idp", id: localId },
-      ],
     }),
 
     createAhdapaSaml2Idp: build.mutation<
@@ -89,7 +75,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["AhdapaSaml2Idps"],
     }),
 
     updateAhdapaSaml2Idp: build.mutation<
@@ -101,10 +86,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: (_result, _error, { localId }) => [
-        "AhdapaSaml2Idps",
-        { type: "AhdapaSaml2Idp", id: localId },
-      ],
     }),
 
     deleteAhdapaSaml2Idp: build.mutation<void, string>({
@@ -112,7 +93,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaSaml2Idps"],
     }),
   }),
   overrideExisting: false,

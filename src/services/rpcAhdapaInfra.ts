@@ -25,7 +25,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
     // ── Signing Keys ──
     listAhdapaKeys: build.query<AhdapaSigningKey[], void>({
       query: () => ({ url: "/api/admin/keys" }),
-      providesTags: ["AhdapaKeys"],
     }),
 
     rotateAhdapaKey: build.mutation<AhdapaSigningKey, void>({
@@ -34,18 +33,15 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body: {},
       }),
-      invalidatesTags: ["AhdapaKeys"],
     }),
 
     // ── Cluster Nodes ──
     listAhdapaNodes: build.query<AhdapaNode[], void>({
       query: () => ({ url: "/api/admin/nodes" }),
-      providesTags: ["AhdapaNodes"],
     }),
 
     getAhdapaNodeStats: build.query<AhdapaNodeStats | null, void>({
       query: () => ({ url: "/api/gossip/stats" }),
-      providesTags: ["AhdapaNodeStats"],
       transformErrorResponse: () => null,
     }),
 
@@ -62,13 +58,11 @@ const extendedApi = ahdapaApi.injectEndpoints({
         if (Array.isArray(response)) return response;
         return response.events;
       },
-      providesTags: ["AhdapaAudit"],
     }),
 
     // ── Refresh Families ──
     listAhdapaRefreshFamilies: build.query<AhdapaRefreshFamily[], void>({
       query: () => ({ url: "/api/admin/refresh-families" }),
-      providesTags: ["AhdapaRefreshFamilies"],
     }),
 
     revokeAhdapaRefreshFamily: build.mutation<void, string>({
@@ -76,7 +70,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/refresh-families/${encodeURIComponent(familyId)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaRefreshFamilies"],
     }),
   }),
   overrideExisting: false,
