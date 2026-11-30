@@ -136,7 +136,7 @@ The webui is registered as an OAuth2 client in ahdapa via a `clients.toml` file 
 
 ## Login page behavior
 
-The login page (`LoginMainPage.tsx`) has priority-based auto-login logic:
+The login route renders `OidcAutoLogin.tsx`, which decides the login method before the form (`LoginMainPage.tsx`) is shown, using priority-based auto-login logic:
 
 1. If ahdapa is available → auto-redirect to OIDC flow (no user interaction needed)
 2. If ahdapa is not available → try Kerberos (SPNEGO) auto-login
@@ -188,7 +188,8 @@ Because the webui uses React StrictMode (which double-invokes effects and state 
 |------|---------|
 | `src/utils/oidcUtils.ts` | PKCE generation, OIDC initiation and completion |
 | `src/App.tsx` | OIDC callback handler with StrictMode-safe ref guard |
-| `src/pages/Login/LoginMainPage.tsx` | Auto-redirect logic with error recovery |
+| `src/pages/Login/OidcAutoLogin.tsx` | OIDC auto-redirect, shows the login form when it doesn't apply |
+| `src/pages/Login/LoginMainPage.tsx` | Login form, Kerberos auto-login when ahdapa is not deployed |
 | `src/AppLayout.tsx` | Logout handler (destroys both IPA and ahdapa sessions) |
 | `src/services/rpcAhdapa.ts` | RTK Query base API with SPNEGO negotiation |
 | `src/store/Ahdapa/ahdapa-slice.ts` | Redux state for ahdapa availability |
