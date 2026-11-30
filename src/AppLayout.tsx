@@ -43,9 +43,7 @@ import { URL_PREFIX } from "./navigation/NavRoutes";
 const AppLayout = () => {
   const dispatch = useAppDispatch();
   const loggedInUser = useAppSelector((state) => state.global.loggedInUser);
-  const ahdapaAvailable = useAppSelector(
-    (state) => state.ahdapa?.available ?? false
-  );
+  const ahdapaAvailable = useAppSelector((state) => state.ahdapa.available);
 
   // RPC
   const [logout] = useLogoutMutation();
