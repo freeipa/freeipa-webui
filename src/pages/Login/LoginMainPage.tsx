@@ -49,10 +49,8 @@ interface StateFromSyncOtpPage {
 const LoginMainPage = () => {
   // Redux
   const dispatch = useAppDispatch();
-  const ahdapaAvailable = useAppSelector(
-    (state) => state.ahdapa?.available ?? false
-  );
-  const ahdapaProbed = useAppSelector((state) => state.ahdapa?.probed ?? false);
+  const ahdapaAvailable = useAppSelector((state) => state.ahdapa.available);
+  const ahdapaProbed = useAppSelector((state) => state.ahdapa.probed);
 
   // Navigate
   const navigate = useNavigate();

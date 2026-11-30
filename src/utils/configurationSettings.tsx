@@ -19,9 +19,7 @@ export interface ConfigurationSettings {
 
 const useConfigurationSettings = () => {
   const dnsIsEnabled = useAppSelector((state) => state.global.dnsIsEnabled);
-  const ahdapaIsAvailable = useAppSelector(
-    (state) => state.ahdapa?.available ?? false
-  );
+  const ahdapaIsAvailable = useAppSelector((state) => state.ahdapa.available);
 
   const configurationSettings: ConfigurationSettings = React.useMemo(
     () => ({
