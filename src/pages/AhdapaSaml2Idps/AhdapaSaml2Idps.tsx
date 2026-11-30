@@ -118,6 +118,7 @@ const AhdapaSaml2Idps = () => {
           variant: "success",
         })
       );
+      refetch();
       setIsAddModalOpen(false);
       resetAddForm();
     } catch {
@@ -209,6 +210,7 @@ const AhdapaSaml2Idps = () => {
         })
       );
     }
+    refetch();
   };
 
   // Toolbar items

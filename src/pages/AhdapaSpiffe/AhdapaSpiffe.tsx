@@ -115,6 +115,7 @@ const AhdapaSpiffe = () => {
           variant: "success",
         })
       );
+      refetch();
       setIsAddModalOpen(false);
       resetAddForm();
     } catch {
@@ -206,6 +207,7 @@ const AhdapaSpiffe = () => {
         })
       );
     }
+    refetch();
   };
 
   // Toolbar items

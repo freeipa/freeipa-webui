@@ -60,36 +60,6 @@ export const ahdapaApi = createApi({
   reducerPath: "ahdapaApi",
   baseQuery: ahdapaBaseQueryWithAuth,
   keepUnusedDataFor: 0,
-  tagTypes: [
-    "AhdapaClients",
-    "AhdapaClient",
-    "AhdapaScopes",
-    "AhdapaKeys",
-    "AhdapaNodes",
-    "AhdapaAudit",
-    "AhdapaHBACRules",
-    "AhdapaHBACRule",
-    "AhdapaRefreshFamilies",
-    "AhdapaFederatedAccounts",
-    "AhdapaFederationPolicies",
-    "AhdapaFederationPolicy",
-    "AhdapaIpaIdps",
-    "AhdapaIpaIdp",
-    "AhdapaSpiffeEntries",
-    "AhdapaSpiffeEntry",
-    "AhdapaSpiffeStatus",
-    "AhdapaSpiffeFederation",
-    "AhdapaSaml2Sps",
-    "AhdapaSaml2Sp",
-    "AhdapaSaml2Idps",
-    "AhdapaSaml2Idp",
-    "AhdapaUsers",
-    "AhdapaGroups",
-    "AhdapaAuthInfo",
-    "AhdapaProfile",
-    "AhdapaRegistrationTokens",
-    "AhdapaNodeStats",
-  ],
   endpoints: (build) => ({
     /**
      * Probe ahdapa availability.
@@ -100,7 +70,6 @@ export const ahdapaApi = createApi({
       void
     >({
       query: () => ({ url: "/api/auth/info" }),
-      providesTags: ["AhdapaAuthInfo"],
     }),
 
     /**
@@ -116,7 +85,6 @@ export const ahdapaApi = createApi({
       void
     >({
       query: () => ({ url: "/api/auth/profile" }),
-      providesTags: ["AhdapaProfile"],
     }),
   }),
 });

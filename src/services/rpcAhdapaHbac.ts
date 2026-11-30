@@ -21,14 +21,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     listAhdapaHBACRules: build.query<AhdapaHBACRuleInfo[], void>({
       query: () => ({ url: "/api/admin/hbac" }),
-      providesTags: ["AhdapaHBACRules"],
     }),
 
     getAhdapaHBACRule: build.query<AhdapaHBACRuleDetail, string>({
       query: (id) => ({
         url: `/api/admin/hbac/${encodeURIComponent(id)}`,
       }),
-      providesTags: (_result, _error, id) => [{ type: "AhdapaHBACRule", id }],
     }),
 
     createAhdapaHBACRule: build.mutation<
@@ -40,7 +38,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["AhdapaHBACRules"],
     }),
 
     patchAhdapaHBACRule: build.mutation<
@@ -52,10 +49,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: (_result, _error, { id }) => [
-        "AhdapaHBACRules",
-        { type: "AhdapaHBACRule", id },
-      ],
     }),
 
     deleteAhdapaHBACRule: build.mutation<void, string>({
@@ -63,7 +56,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/hbac/${encodeURIComponent(id)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaHBACRules"],
     }),
 
     // Lookup endpoints for HBAC rule membership editing

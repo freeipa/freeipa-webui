@@ -21,7 +21,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
     // ── Federated Accounts ──
     listAhdapaFederatedAccounts: build.query<AhdapaFederatedAccount[], void>({
       query: () => ({ url: "/api/admin/federated-accounts" }),
-      providesTags: ["AhdapaFederatedAccounts"],
     }),
 
     createAhdapaFederatedAccount: build.mutation<
@@ -33,7 +32,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["AhdapaFederatedAccounts"],
     }),
 
     deleteAhdapaFederatedAccount: build.mutation<void, number>({
@@ -41,22 +39,17 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/federated-accounts/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaFederatedAccounts"],
     }),
 
     // ── Federation Policies ──
     listAhdapaFederationPolicies: build.query<AhdapaFederationPolicy[], void>({
       query: () => ({ url: "/api/admin/federation-policies" }),
-      providesTags: ["AhdapaFederationPolicies"],
     }),
 
     getAhdapaFederationPolicy: build.query<AhdapaFederationPolicy, string>({
       query: (key) => ({
         url: `/api/admin/federation-policies/${encodeURIComponent(key)}`,
       }),
-      providesTags: (_result, _error, key) => [
-        { type: "AhdapaFederationPolicy", id: key },
-      ],
     }),
 
     createAhdapaFederationPolicy: build.mutation<
@@ -68,7 +61,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["AhdapaFederationPolicies"],
     }),
 
     updateAhdapaFederationPolicy: build.mutation<
@@ -80,10 +72,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: (_result, _error, { key }) => [
-        "AhdapaFederationPolicies",
-        { type: "AhdapaFederationPolicy", id: key },
-      ],
     }),
 
     deleteAhdapaFederationPolicy: build.mutation<void, string>({
@@ -91,20 +79,17 @@ const extendedApi = ahdapaApi.injectEndpoints({
         url: `/api/admin/federation-policies/${encodeURIComponent(key)}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["AhdapaFederationPolicies"],
     }),
 
     // ── IPA Upstream IdPs ──
     listAhdapaIpaIdps: build.query<AhdapaIpaIdp[], void>({
       query: () => ({ url: "/api/admin/federation/ipa-idps" }),
-      providesTags: ["AhdapaIpaIdps"],
     }),
 
     getAhdapaIpaIdp: build.query<AhdapaIpaIdp, string>({
       query: (id) => ({
         url: `/api/admin/federation/ipa-idps/${encodeURIComponent(id)}`,
       }),
-      providesTags: (_result, _error, id) => [{ type: "AhdapaIpaIdp", id }],
     }),
 
     updateAhdapaIpaIdpOverrides: build.mutation<
@@ -116,10 +101,6 @@ const extendedApi = ahdapaApi.injectEndpoints({
         method: "PUT",
         body,
       }),
-      invalidatesTags: (_result, _error, { id }) => [
-        "AhdapaIpaIdps",
-        { type: "AhdapaIpaIdp", id },
-      ],
     }),
   }),
   overrideExisting: false,

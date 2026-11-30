@@ -160,6 +160,7 @@ const AhdapaHbac = () => {
       );
     }
     clearSelection();
+    refetch();
   };
 
   // Add modal handlers
@@ -188,6 +189,7 @@ const AhdapaHbac = () => {
           variant: "success",
         })
       );
+      refetch();
       closeAddModal();
     } catch {
       dispatch(

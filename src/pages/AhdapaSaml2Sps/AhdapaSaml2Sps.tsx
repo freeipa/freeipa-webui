@@ -112,6 +112,7 @@ const AhdapaSaml2Sps = () => {
           variant: "success",
         })
       );
+      refetch();
       setIsAddModalOpen(false);
       resetAddForm();
     } catch {
@@ -202,6 +203,7 @@ const AhdapaSaml2Sps = () => {
         })
       );
     }
+    refetch();
   };
 
   // Toolbar items

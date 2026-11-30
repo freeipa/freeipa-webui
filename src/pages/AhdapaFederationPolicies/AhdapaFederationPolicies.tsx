@@ -165,6 +165,7 @@ const AhdapaFederationPolicies = () => {
       );
     }
     clearSelection();
+    refetch();
   };
 
   // Add modal handlers
@@ -202,6 +203,7 @@ const AhdapaFederationPolicies = () => {
           variant: "success",
         })
       );
+      refetch();
       closeAddModal();
     } catch {
       dispatch(
