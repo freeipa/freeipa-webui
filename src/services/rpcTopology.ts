@@ -2,9 +2,10 @@ import {
   api,
   Command,
   getBatchCommand,
+  getCommand,
+  getCommandNoVersion,
   BatchRPCResponse,
   FindRPCResponse,
-  getCommand,
 } from "./rpc";
 // utils
 import { API_VERSION_BACKUP } from "../utils/utils";
@@ -16,12 +17,14 @@ import {
 import { apiToTopologySuffix } from "src/utils/topologyUtils";
 
 /**
- * Topology-related endpoints: findTopologyFullDataQuery, getTopologySuffixesFullData
+ * Topology-related endpoints: findTopologyFullDataQuery, getTopologySuffixesFullData, getIpaServersFullData
  *
  * API commands:
  * - topologysuffix_find: https://freeipa.readthedocs.io/en/latest/api/topologysuffix_find.html
  * - topologysuffix_show: https://freeipa.readthedocs.io/en/latest/api/topologysuffix_show.html
  * - topologysegment_find: https://freeipa.readthedocs.io/en/latest/api/topologysegment_find.html
+ * - server_find: https://freeipa.readthedocs.io/en/latest/api/server_find.html
+ * - server_show: https://freeipa.readthedocs.io/en/latest/api/server_show.html
  */
 
 interface TopologyFullDataPayload {
@@ -41,6 +44,14 @@ interface TopologySuffixesFullDataPayload {
 interface TopologyFullData {
   topologySuffixes: TopologySuffix[];
   topologySegments: (TopologySegment | null)[];
+}
+
+interface IpaServersFullDataPayload {
+  searchValue: string;
+  apiVersion?: string;
+  sizelimit: number;
+  startIdx: number;
+  stopIdx: number;
 }
 
 const extendedApi = api.injectEndpoints({
@@ -152,7 +163,7 @@ const extendedApi = api.injectEndpoints({
           ],
         };
 
-        const findResult = await fetchWithBQ(getCommand(findCommand));
+        const findResult = await fetchWithBQ(getCommandNoVersion(findCommand));
         if (findResult.error) return { error: findResult.error };
 
         const findResponse = findResult.data as FindRPCResponse;
@@ -180,6 +191,58 @@ const extendedApi = api.injectEndpoints({
         return { data: response };
       },
     }),
+    /**
+     * List IPA servers: two-step find+show pattern
+     * 1. Call `server_find` with pkey_only to get IDs
+     * 2. Batch call `server_show` for the paginated slice
+     */
+    getIpaServersFullData: build.query<
+      BatchRPCResponse,
+      IpaServersFullDataPayload
+    >({
+      async queryFn(payloadData, _queryApi, _extraOptions, fetchWithBQ) {
+        const { searchValue, apiVersion, sizelimit, startIdx, stopIdx } =
+          payloadData;
+        const apiVersionUsed = apiVersion || API_VERSION_BACKUP;
+
+        const findCommand: Command = {
+          method: "server_find",
+          params: [
+            [searchValue],
+            { pkey_only: true, sizelimit, version: apiVersionUsed },
+          ],
+        };
+
+        // getCommand would clobber the version param with API_VERSION_BACKUP,
+        // mismatching the server_show batch below — use the params as built
+        const findResult = await fetchWithBQ(getCommandNoVersion(findCommand));
+        if (findResult.error) return { error: findResult.error };
+
+        const findResponse = findResult.data as FindRPCResponse;
+        const totalCount = findResponse.result.result.length as number;
+        const ids: string[] = [];
+
+        for (let i = startIdx; i < totalCount && i < stopIdx; i++) {
+          const item = findResponse.result.result[i] as Record<string, unknown>;
+          ids.push((item.cn as string[])[0]);
+        }
+
+        const showCommands: Command[] = ids.map((id) => ({
+          method: "server_show",
+          params: [[id], {}],
+        }));
+
+        const showResult = await fetchWithBQ(
+          getBatchCommand(showCommands, apiVersionUsed)
+        );
+        const response = showResult.data as BatchRPCResponse;
+        if (response) {
+          response.result.totalCount = totalCount;
+        }
+
+        return { data: response };
+      },
+    }),
   }),
   overrideExisting: false,
 });
@@ -187,4 +250,5 @@ const extendedApi = api.injectEndpoints({
 export const {
   useFindTopologyFullDataQuery,
   useGetTopologySuffixesFullDataQuery,
+  useGetIpaServersFullDataQuery,
 } = extendedApi;
