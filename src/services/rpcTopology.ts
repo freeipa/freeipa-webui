@@ -1,3 +1,4 @@
+import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import {
   api,
   Command,
@@ -205,7 +206,9 @@ const extendedApi = api.injectEndpoints({
           response.result.totalCount = totalCount;
         }
 
-        return { data: response };
+        return response
+          ? { data: response }
+          : { error: showResult.error as FetchBaseQueryError };
       },
     }),
     /**
@@ -257,7 +260,9 @@ const extendedApi = api.injectEndpoints({
           response.result.totalCount = totalCount;
         }
 
-        return { data: response };
+        return response
+          ? { data: response }
+          : { error: showResult.error as FetchBaseQueryError };
       },
     }),
   }),
