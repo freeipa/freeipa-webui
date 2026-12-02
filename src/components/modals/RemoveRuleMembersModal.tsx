@@ -7,6 +7,10 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 
 interface PropsToDelete {
+  /** `data-cy` handle, kept per entity so existing selectors keep working. */
+  dataCy: string;
+  /** Human readable name of the owning entity, e.g. "SELinux user map". */
+  entityLabel: string;
   elementType: string;
   showModal: boolean;
   closeModal: () => void;
@@ -16,7 +20,11 @@ interface PropsToDelete {
   label?: string;
 }
 
-const RemoveHBACRuleMembersModal = (props: PropsToDelete) => {
+/**
+ * Confirmation modal for removing members from a rule-like entity
+ * (HBAC rules, SELinux user maps, ...).
+ */
+const RemoveRuleMembersModal = (props: PropsToDelete) => {
   const label = props.label ? props.label : props.elementType;
 
   // Modal fields
@@ -71,10 +79,10 @@ const RemoveHBACRuleMembersModal = (props: PropsToDelete) => {
   // Render component
   return (
     <ModalWithFormLayout
-      dataCy="remove-hbac-rule-members-modal"
+      dataCy={props.dataCy}
       variantType="medium"
       modalPosition="top"
-      title={"Remove " + label.toLowerCase() + "s from HBAC rule"}
+      title={"Remove " + label.toLowerCase() + "s from " + props.entityLabel}
       formId={props.elementType + "-delete-modal"}
       fields={fields}
       onSubmit={() => props.removeMembers(props.elementsToDelete)}
@@ -85,4 +93,4 @@ const RemoveHBACRuleMembersModal = (props: PropsToDelete) => {
   );
 };
 
-export default RemoveHBACRuleMembersModal;
+export default RemoveRuleMembersModal;

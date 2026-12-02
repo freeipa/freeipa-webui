@@ -7,23 +7,16 @@ import {
   FormGroup,
   JumpLinks,
   JumpLinksItem,
-  Label,
   Sidebar,
   SidebarPanel,
   SidebarContent,
-  Tab,
-  Tabs,
-  TabTitleText,
-  Content,
-  ContentVariants,
-  Title,
 } from "@patternfly/react-core";
 // Forms
 import IpaTextArea from "src/components/Form/IpaTextArea";
-import IpaCheckbox from "src/components/Form/IpaCheckbox";
 // Layouts
 import TitleLayout from "src/components/layouts/TitleLayout";
 import HelpTextWithIconLayout from "src/components/layouts/HelpTextWithIconLayout";
+import RuleCategorySection from "src/components/layouts/RuleCategorySection";
 
 import TabLayout from "src/components/layouts/TabLayout";
 // Utils
@@ -37,13 +30,16 @@ import useContextualHelpTopic from "src/hooks/useContextualHelpTopic";
 import { toggleHelpPanel } from "src/store/Global/contextual-help-slice";
 // Data types
 import { HBACRule, Metadata } from "../../utils/datatypes/globalDataTypes";
-import HBACRulesMemberTable from "./HBACRulesMemberTable";
+// Tables
+import RuleMemberTable from "src/components/tables/RuleMemberTable";
 // Icons
 import { OutlinedQuestionCircleIcon } from "@patternfly/react-icons";
 // RPC
 import { ErrorResult } from "src/services/rpc";
 import {
   useSaveAndCleanHbacRuleMutation,
+  useAddMembersToHbacRuleMutation,
+  useRemoveMembersFromHbacRuleMutation,
   AllowAllPayload,
 } from "src/services/rpcHBACRules";
 
@@ -67,6 +63,8 @@ const HBACRulesSettings = (props: PropsToSettings) => {
 
   // API
   const [saveRule] = useSaveAndCleanHbacRuleMutation();
+  const [addMembers] = useAddMembersToHbacRuleMutation();
+  const [removeMembers] = useRemoveMembersFromHbacRuleMutation();
 
   // Update current route data to Redux and highlight the current page in the Nav bar
   useUpdateRoute({ pathname: "hbac-rules", noBreadcrumb: true });
@@ -107,30 +105,37 @@ const HBACRulesSettings = (props: PropsToSettings) => {
   const [hostTabKey, setHostTabKey] = useState(0);
   const [srvTabKey, setSrvTabKey] = useState(0);
 
-  const handleUserTabClick = (
-    _event: React.MouseEvent<HTMLElement, MouseEvent>,
-    tabIndex: number | string
-  ) => {
-    setUserTabKey(tabIndex as number);
-  };
-  const handleHostTabClick = (
-    _event: React.MouseEvent<HTMLElement, MouseEvent>,
-    tabIndex: number | string
-  ) => {
-    setHostTabKey(tabIndex as number);
-  };
-  const handleSrvTabClick = (
-    _event: React.MouseEvent<HTMLElement, MouseEvent>,
-    tabIndex: number | string
-  ) => {
-    setSrvTabKey(tabIndex as number);
-  };
-
   // Get 'ipaObject' and 'recordOnChange' to use in 'IpaTextInput'
   const { ipaObject, recordOnChange } = asRecord(
     props.rule,
     props.onRuleChange
   );
+
+  // A category is being cleared when it differs from the saved value and is
+  // now empty; the add command then has to unset it server-side first.
+  const isCategoryBeingUnset = (
+    category: "usercategory" | "hostcategory" | "servicecategory"
+  ) =>
+    ipaObject[category] !== props.originalRule[category] &&
+    ipaObject[category] === "";
+
+  // Props shared by every member table on this page
+  const commonMemberTableProps = {
+    id: cn,
+    onRefresh: props.onRefresh,
+    entityLabel: "HBAC rule",
+    removeModalDataCy: "remove-hbac-rule-members-modal",
+    onAddMembers: addMembers,
+    onRemoveMembers: removeMembers,
+  };
+
+  // Props shared by every category section on this page
+  const commonCategorySectionProps = {
+    objectName: "hbacrule",
+    metadata: props.metadata,
+    ipaObject,
+    recordOnChange,
+  };
 
   const [isSaving, setSaving] = useState(false);
 
@@ -241,16 +246,6 @@ const HBACRulesSettings = (props: PropsToSettings) => {
     },
   ];
 
-  const whoLabel = (
-    <Content component={ContentVariants.small}>Allow anyone</Content>
-  );
-  const whatLabel = (
-    <Content component={ContentVariants.small}>Any host</Content>
-  );
-  const howLabel = (
-    <Content component={ContentVariants.small}>Any service</Content>
-  );
-
   // Render component
   return (
     <>
@@ -311,237 +306,136 @@ const HBACRulesSettings = (props: PropsToSettings) => {
                   />
                 </FormGroup>
               </Form>
-              <Content key="usercategory">
-                <Title
-                  headingLevel="h2"
-                  id="usercategory"
-                  className="pf-v6-u-mt-lg pf-v6-u-display-flex"
-                >
-                  Who the rule applies to
-                  <IpaCheckbox
-                    dataCy="hbac-rules-tab-settings-checkbox-usercategory"
-                    name="usercategory"
-                    value="usercategory"
-                    text="Allow anyone"
-                    textNode={whoLabel}
-                    className="pf-v6-u-ml-lg pf-v6-u-mt-xs"
-                    ipaObject={ipaObject}
-                    onChange={recordOnChange}
-                    objectName="hbacrule"
-                    metadata={props.metadata}
-                    altTrue="all"
-                    altFalse={""}
-                  />
-                </Title>
-              </Content>
-              {ipaObject.usercategory === "" && (
-                <Tabs
-                  activeKey={userTabKey}
-                  onSelect={handleUserTabClick}
-                  className="pf-v6-u-ml-md pf-v6-u-mr-md"
-                >
-                  <Tab
-                    eventKey={0}
-                    name="users"
-                    data-cy="hbac-rules-tab-settings-tab-users"
-                    title={
-                      <TabTitleText>
-                        Users <Label isCompact>{memberUsers.length}</Label>
-                      </TabTitleText>
-                    }
-                  >
-                    <HBACRulesMemberTable
-                      from="user"
-                      id={cn}
-                      members={memberUsers}
-                      onRefresh={props.onRefresh}
-                      unsetCategory={
-                        ipaObject.usercategory !==
-                          props.originalRule.usercategory &&
-                        ipaObject.usercategory === ""
-                      }
-                    />
-                  </Tab>
-                  <Tab
-                    eventKey={1}
-                    name="groups"
-                    data-cy="hbac-rules-tab-settings-tab-groups"
-                    title={
-                      <TabTitleText>
-                        Groups <Label isCompact>{memberGroups.length}</Label>
-                      </TabTitleText>
-                    }
-                  >
-                    <HBACRulesMemberTable
-                      from="group"
-                      id={cn}
-                      members={memberGroups}
-                      onRefresh={props.onRefresh}
-                      unsetCategory={
-                        ipaObject.usercategory !==
-                          props.originalRule.usercategory &&
-                        ipaObject.usercategory === ""
-                      }
-                    />
-                  </Tab>
-                </Tabs>
-              )}
-              <Content key="hostcategory">
-                <Title
-                  headingLevel="h2"
-                  id="hostcategory"
-                  className="pf-v6-u-mt-xl pf-v6-u-display-flex"
-                >
-                  Gives access to
-                  <IpaCheckbox
-                    dataCy="hbac-rules-tab-settings-checkbox-hostcategory"
-                    name="hostcategory"
-                    value="hostcategory"
-                    text="Any host"
-                    textNode={whatLabel}
-                    className="pf-v6-u-ml-lg pf-v6-u-mt-xs"
-                    ipaObject={ipaObject}
-                    onChange={recordOnChange}
-                    objectName="hbacrule"
-                    metadata={props.metadata}
-                    altTrue="all"
-                    altFalse={""}
-                  />
-                </Title>
-              </Content>
-              {ipaObject.hostcategory === "" && (
-                <Tabs
-                  activeKey={hostTabKey}
-                  onSelect={handleHostTabClick}
-                  className="pf-v6-u-ml-md pf-v6-u-mr-md"
-                >
-                  <Tab
-                    eventKey={0}
-                    name="memberHosts"
-                    data-cy="hbac-rules-tab-settings-tab-hosts"
-                    title={
-                      <TabTitleText>
-                        Hosts <Label isCompact>{memberHosts.length}</Label>
-                      </TabTitleText>
-                    }
-                  >
-                    <HBACRulesMemberTable
-                      from="host"
-                      id={cn}
-                      members={memberHosts}
-                      onRefresh={props.onRefresh}
-                      unsetCategory={
-                        ipaObject.hostcategory !==
-                          props.originalRule.hostcategory &&
-                        ipaObject.hostcategory === ""
-                      }
-                    />
-                  </Tab>
-                  <Tab
-                    eventKey={1}
-                    name="memberHostGroups"
-                    data-cy="hbac-rules-tab-settings-tab-hostgroups"
-                    title={
-                      <TabTitleText>
-                        Host groups{" "}
-                        <Label isCompact>{memberHostGroups.length}</Label>
-                      </TabTitleText>
-                    }
-                  >
-                    <HBACRulesMemberTable
-                      from="hostgroup"
-                      id={cn}
-                      members={memberHostGroups}
-                      onRefresh={props.onRefresh}
-                      fromLabel={"Host group"}
-                      unsetCategory={
-                        ipaObject.hostcategory !==
-                          props.originalRule.hostcategory &&
-                        ipaObject.hostcategory === ""
-                      }
-                    />
-                  </Tab>
-                </Tabs>
-              )}
-              <Content key="servicecategory">
-                <Title
-                  headingLevel="h2"
-                  id="servicecategory"
-                  className="pf-v6-u-mt-xl pf-v6-u-display-flex"
-                >
-                  Via the following services
-                  <IpaCheckbox
-                    dataCy="hbac-rules-tab-settings-checkbox-servicecategory"
-                    name="servicecategory"
-                    value="servicecategory"
-                    text="Any service"
-                    textNode={howLabel}
-                    className="pf-v6-u-ml-lg pf-v6-u-mt-xs"
-                    ipaObject={ipaObject}
-                    onChange={recordOnChange}
-                    objectName="hbacrule"
-                    metadata={props.metadata}
-                    altTrue="all"
-                    altFalse={""}
-                  />
-                </Title>
-              </Content>
-              {ipaObject.servicecategory === "" && (
-                <Tabs
-                  activeKey={srvTabKey}
-                  onSelect={handleSrvTabClick}
-                  className="pf-v6-u-ml-md pf-v6-u-mr-md"
-                >
-                  <Tab
-                    eventKey={0}
-                    name="services"
-                    data-cy="hbac-rules-tab-settings-tab-services"
-                    title={
-                      <TabTitleText>
-                        Services{" "}
-                        <Label isCompact>{memberServices.length}</Label>
-                      </TabTitleText>
-                    }
-                  >
-                    <HBACRulesMemberTable
-                      from="hbacsvc"
-                      fromLabel="Service"
-                      id={cn}
-                      members={memberServices}
-                      onRefresh={props.onRefresh}
-                      unsetCategory={
-                        ipaObject.servicecategory !==
-                          props.originalRule.servicecategory &&
-                        ipaObject.servicecategory === ""
-                      }
-                    />
-                  </Tab>
-                  <Tab
-                    eventKey={1}
-                    name="servicegroups"
-                    data-cy="hbac-rules-tab-settings-tab-servicegroups"
-                    title={
-                      <TabTitleText>
-                        Service groups{" "}
-                        <Label isCompact>{memberServiceGroups.length}</Label>
-                      </TabTitleText>
-                    }
-                  >
-                    <HBACRulesMemberTable
-                      from="hbacsvcgroup"
-                      fromLabel="Service group"
-                      id={cn}
-                      members={memberServiceGroups}
-                      onRefresh={props.onRefresh}
-                      unsetCategory={
-                        ipaObject.servicecategory !==
-                          props.originalRule.servicecategory &&
-                        ipaObject.servicecategory === ""
-                      }
-                    />
-                  </Tab>
-                </Tabs>
-              )}
+              <RuleCategorySection
+                {...commonCategorySectionProps}
+                id="usercategory"
+                title="Who the rule applies to"
+                categoryName="usercategory"
+                categoryLabel="Allow anyone"
+                checkboxDataCy="hbac-rules-tab-settings-checkbox-usercategory"
+                headingClassName="pf-v6-u-mt-lg"
+                activeTabKey={userTabKey}
+                onTabSelect={setUserTabKey}
+                tabs={[
+                  {
+                    key: 0,
+                    name: "users",
+                    dataCy: "hbac-rules-tab-settings-tab-users",
+                    title: "Users",
+                    members: memberUsers,
+                    content: (
+                      <RuleMemberTable
+                        {...commonMemberTableProps}
+                        from="user"
+                        members={memberUsers}
+                        unsetCategory={isCategoryBeingUnset("usercategory")}
+                      />
+                    ),
+                  },
+                  {
+                    key: 1,
+                    name: "groups",
+                    dataCy: "hbac-rules-tab-settings-tab-groups",
+                    title: "Groups",
+                    members: memberGroups,
+                    content: (
+                      <RuleMemberTable
+                        {...commonMemberTableProps}
+                        from="group"
+                        members={memberGroups}
+                        unsetCategory={isCategoryBeingUnset("usercategory")}
+                      />
+                    ),
+                  },
+                ]}
+              />
+              <RuleCategorySection
+                {...commonCategorySectionProps}
+                id="hostcategory"
+                title="Gives access to"
+                categoryName="hostcategory"
+                categoryLabel="Any host"
+                checkboxDataCy="hbac-rules-tab-settings-checkbox-hostcategory"
+                activeTabKey={hostTabKey}
+                onTabSelect={setHostTabKey}
+                tabs={[
+                  {
+                    key: 0,
+                    name: "memberHosts",
+                    dataCy: "hbac-rules-tab-settings-tab-hosts",
+                    title: "Hosts",
+                    members: memberHosts,
+                    content: (
+                      <RuleMemberTable
+                        {...commonMemberTableProps}
+                        from="host"
+                        members={memberHosts}
+                        unsetCategory={isCategoryBeingUnset("hostcategory")}
+                      />
+                    ),
+                  },
+                  {
+                    key: 1,
+                    name: "memberHostGroups",
+                    dataCy: "hbac-rules-tab-settings-tab-hostgroups",
+                    title: "Host groups",
+                    members: memberHostGroups,
+                    content: (
+                      <RuleMemberTable
+                        {...commonMemberTableProps}
+                        from="hostgroup"
+                        fromLabel="Host group"
+                        members={memberHostGroups}
+                        unsetCategory={isCategoryBeingUnset("hostcategory")}
+                      />
+                    ),
+                  },
+                ]}
+              />
+              <RuleCategorySection
+                {...commonCategorySectionProps}
+                id="servicecategory"
+                title="Via the following services"
+                categoryName="servicecategory"
+                categoryLabel="Any service"
+                checkboxDataCy="hbac-rules-tab-settings-checkbox-servicecategory"
+                activeTabKey={srvTabKey}
+                onTabSelect={setSrvTabKey}
+                tabs={[
+                  {
+                    key: 0,
+                    name: "services",
+                    dataCy: "hbac-rules-tab-settings-tab-services",
+                    title: "Services",
+                    members: memberServices,
+                    content: (
+                      <RuleMemberTable
+                        {...commonMemberTableProps}
+                        from="hbacsvc"
+                        fromLabel="Service"
+                        members={memberServices}
+                        unsetCategory={isCategoryBeingUnset("servicecategory")}
+                      />
+                    ),
+                  },
+                  {
+                    key: 1,
+                    name: "servicegroups",
+                    dataCy: "hbac-rules-tab-settings-tab-servicegroups",
+                    title: "Service groups",
+                    members: memberServiceGroups,
+                    content: (
+                      <RuleMemberTable
+                        {...commonMemberTableProps}
+                        from="hbacsvcgroup"
+                        fromLabel="Service group"
+                        members={memberServiceGroups}
+                        unsetCategory={isCategoryBeingUnset("servicecategory")}
+                      />
+                    ),
+                  },
+                ]}
+              />
             </Flex>
           </SidebarContent>
         </Sidebar>

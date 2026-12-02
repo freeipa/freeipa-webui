@@ -44,6 +44,30 @@ export interface BatchResponse {
   version: string;
 }
 
+/**
+ * A FreeIPA batch answers with HTTP 200 and a populated `result` even when one
+ * of the commands inside it failed, so a truthy outer `result` does not mean
+ * the batch succeeded. Returns the message of the first error found, or `null`
+ * when every command succeeded.
+ */
+export const getBatchError = (response?: BatchResponse): string | null => {
+  const asMessage = (error: string | ErrorResult) =>
+    typeof error === "string" ? error : error.message;
+
+  if (!response) {
+    return null;
+  }
+  if (response.error) {
+    return asMessage(response.error);
+  }
+  for (const result of response.result?.results || []) {
+    if (result.error) {
+      return asMessage(result.error);
+    }
+  }
+  return null;
+};
+
 export interface ErrorResult {
   status: string;
   code: number;
@@ -261,6 +285,7 @@ export const api = createApi({
     "FullOverrideUser",
     "FullOverrideGroup",
     "FullAutomember",
+    "FullSelinuxUserMap",
   ],
   endpoints: (build) => ({
     simpleMutCommand: build.mutation<

@@ -223,7 +223,7 @@ const extendedApi = api.injectEndpoints({
      * @param {boolean} unsetCategory - set the category from "all" to ""
      */
     addMembersToHbacRule: build.mutation<
-      BatchRPCResponse,
+      BatchResponse,
       [string, string, string[], boolean]
     >({
       query: (payload) => {
