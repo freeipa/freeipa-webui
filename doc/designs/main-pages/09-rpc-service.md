@@ -33,6 +33,7 @@ A separate search mutation is **not** required for new main pages. `SearchInputL
 
 ```tsx
 // src/services/rpcMyEntities.ts
+import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import {
   api,
   Command,
@@ -112,7 +113,12 @@ const extendedApi = api.injectEndpoints({
           response.result.totalCount = totalCount;
         }
 
-        return { data: response };
+        // Return the fetch error when the batch fails — returning
+        // { data: undefined } makes RTK Query record a success and the
+        // page silently shows an empty list.
+        return response
+          ? { data: response }
+          : { error: showResult.error as FetchBaseQueryError };
       },
     }),
 
