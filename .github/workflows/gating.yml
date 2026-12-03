@@ -78,5 +78,9 @@ jobs:
           fetch-depth: 1
       - name: Run ShellCheck
         uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38
+        # Pinned: "-o all" enables every new optional check, so an unpinned
+        # ShellCheck release can fail CI on scripts nobody changed
+        with:
+          version: v0.12.0
         env:
           SHELLCHECK_OPTS: -x -a -o all -e SC2292 -e SC2310 -e SC2311 -P "./developer"
