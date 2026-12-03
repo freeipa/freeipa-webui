@@ -30,7 +30,7 @@ replace() {
 
     awk -v p="${PROVIDES}" 'gsub(/#NPM_PROVIDES/, p) 1' "${spec}" > "${spec}".new
 
-    if [ "${backup}" = false ]; then
+    if [ "${backup}" == false ]; then
         mv -f "${spec}".new "${spec}"
     fi
 }
@@ -42,7 +42,7 @@ revert() {
     # Replace the first line containing "Provides: bundled(npm(" with "#NPM_PROVIDES"
     sed -i 's/^Provides: bundled(npm(.*/#NPM_PROVIDES/' "${spec}".new
 
-    if [ "${backup}" = false ]; then
+    if [ "${backup}" == false ]; then
         mv -f "${spec}".new "${spec}"
     fi
 }
@@ -51,14 +51,14 @@ update() {
     revert
 
     # We need to use the backup file for the next step if not in-place
-    if [ "${backup}" = true ]; then
+    if [ "${backup}" == true ]; then
         spec="${spec}".new
     fi
 
     replace
 
     # There is no need for two backups, we can just move the replace backup to the original revert backup
-    if [ "${backup}" = true ]; then
+    if [ "${backup}" == true ]; then
         mv -f "${spec}".new "${spec}"
     fi
 }
@@ -75,14 +75,14 @@ do
             exit 0
             ;;
         "-r")
-            if [ "${action_set}" = true ]; then
+            if [ "${action_set}" == true ]; then
                 usage
                 exit 1
             fi
             action_set=true
             ;;
         "-f")
-            if [ "${action_set}" = true ]; then
+            if [ "${action_set}" == true ]; then
                 usage
                 exit 1
             fi
@@ -90,7 +90,7 @@ do
             action="revert"
             ;;
         "-u")
-            if [ "${action_set}" = true ]; then
+            if [ "${action_set}" == true ]; then
                 usage
                 exit 1
             fi
