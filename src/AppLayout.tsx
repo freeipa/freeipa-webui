@@ -36,7 +36,7 @@ import { useAppDispatch, useAppSelector } from "./store/hooks";
 // RPC
 import { useLogoutMutation } from "./services/rpcAuth";
 import { useGetUserByUidQuery } from "./services/rpcUsers";
-import { Outlet } from "react-router";
+import { Link, Outlet } from "react-router";
 import { logoutUser } from "./store/Global/global-slice";
 
 const AppLayout = () => {
@@ -146,7 +146,10 @@ const AppLayout = () => {
           />
         </MastheadToggle>
         <MastheadBrand>
-          <MastheadLogo className="pf-v6-u-display-flex">
+          <MastheadLogo
+            className="pf-v6-u-display-flex"
+            component={(props) => <Link {...props} to="/active-users" />}
+          >
             <Brand
               src={headerLogo}
               alt="IPA Logo"
