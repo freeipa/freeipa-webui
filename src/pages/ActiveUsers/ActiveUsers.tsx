@@ -350,16 +350,11 @@ const ActiveUsers = () => {
   };
 
   const onEnableDisableHandler = (optionClicked: boolean) => {
-    setIsDeleteButtonDisabled(true); // prevents 'Delete' button to be enabled
-    setIsEnableButtonDisabled(true); // prevents 'Enable' button to be enabled
-    setIsDisableButtonDisabled(true); // prevents 'Disable' button to be enabled
     setEnableDisableOptionSelected(optionClicked);
     setShowEnableDisableModal(true);
   };
 
   const onEnableDisableModalToggle = () => {
-    setIsEnableButtonDisabled(true); // prevents 'Enable' button to be enabled
-    setIsDisableButtonDisabled(true); // prevents 'Disable' button to be enabled
     setShowEnableDisableModal(!showEnableDisableModal);
   };
 
