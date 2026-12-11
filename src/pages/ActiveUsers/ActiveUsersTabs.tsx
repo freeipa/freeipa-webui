@@ -100,7 +100,7 @@ const ActiveUsersTabs = ({ memberof }) => {
             if (tabIndex === "settings") {
               navigate("/active-users/" + uid);
             } else if (tabIndex === "memberof") {
-              navigate("memberof_group");
+              navigate("/active-users/" + uid + "/memberof_group");
             }
           }}
           variant="secondary"
