@@ -49,7 +49,12 @@ const EnableDisableSelinuxUserMapsModal = (
           dispatch(
             addAlert({
               name: "success",
-              title: "SELinux user map status changed",
+              title:
+                data.result.count === 1 && data.result.results[0].summary
+                  ? data.result.results[0].summary
+                  : props.operation === "enable"
+                    ? "SELinux user maps enabled"
+                    : "SELinux user maps disabled",
               variant: "success",
             })
           );

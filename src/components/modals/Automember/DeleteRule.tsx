@@ -111,7 +111,10 @@ const DeleteRule = (props: PropsToDeleteRule) => {
           dispatch(
             addAlert({
               name: "delete-rule-success",
-              title: "The selected rules have been removed successfully",
+              title:
+                rulesToDelete.length === 1 && data?.result.results[0].summary
+                  ? data.result.results[0].summary
+                  : "The selected rules have been removed successfully",
               variant: "success",
             })
           );

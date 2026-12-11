@@ -152,7 +152,10 @@ const DeleteModal = (props: PropsToDelete) => {
             dispatch(
               addAlert({
                 name: "remove-idpreferences-success",
-                title: "Identity Providers removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Identity Providers removed",
                 variant: "success",
               })
             );

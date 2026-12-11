@@ -57,7 +57,7 @@ const EnableDisableTrustedDomainsModal = (
               dispatch(
                 addAlert({
                   name: "success",
-                  title: `Domains ${props.operation}ed`,
+                  title: result.summary || `Domains ${props.operation}ed`,
                   variant: "success",
                 })
               );

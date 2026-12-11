@@ -122,7 +122,10 @@ const DeleteSelfServicePermissionsModal = (
               dispatch(
                 addAlert({
                   name: "remove-self-service-permissions-success",
-                  title: "Self-service permissions removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Self-service permissions removed",
                   variant: "success",
                 })
               );

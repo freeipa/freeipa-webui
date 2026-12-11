@@ -46,7 +46,12 @@ const EnableDisableMultipleRulesModal = (
           dispatch(
             addAlert({
               name: "success",
-              title: "Rule status changed",
+              title:
+                data.result.count === 1 && data.result.results[0].summary
+                  ? data.result.results[0].summary
+                  : props.operation === "enable"
+                    ? "Certificate mapping rules enabled"
+                    : "Certificate mapping rules disabled",
               variant: "success",
             })
           );

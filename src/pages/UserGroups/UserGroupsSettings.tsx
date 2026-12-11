@@ -30,7 +30,7 @@ import useUpdateRoute from "src/hooks/useUpdateRoute";
 import { UserGroup, PwPolicy } from "../../utils/datatypes/globalDataTypes";
 import { Metadata } from "src/services/types/metadata";
 // RPC
-import { ErrorResult } from "src/services/rpc";
+import { ErrorResult, FindRPCResponse } from "src/services/rpc";
 import {
   useRemoveGroupMutation,
   useSaveGroupMutation,
@@ -223,7 +223,10 @@ const UserGroupsSettings = (props: PropsToGroupsSettings) => {
           dispatch(
             addAlert({
               name: "remove-usergroup-success",
-              title: "User group removed",
+              // Single command response (the mutation is typed as a batch)
+              title:
+                (response.data.result as unknown as FindRPCResponse["result"])
+                  .summary || "User group removed",
               variant: "success",
             })
           );

@@ -155,7 +155,10 @@ const DeleteServices = (props: PropsToDeleteServices) => {
               dispatch(
                 addAlert({
                   name: "remove-services-success",
-                  title: "Services removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Services removed",
                   variant: "success",
                 })
               );

@@ -78,7 +78,10 @@ const DeleteTrustModal = (props: DeleteTrustModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-trusts-success",
-                  title: "Trusts removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Trusts removed",
                   variant: "success",
                 })
               );

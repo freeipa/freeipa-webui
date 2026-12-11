@@ -52,7 +52,12 @@ const EnableDisableSystemAccountsModal = (
           dispatch(
             addAlert({
               name: "success",
-              title: "System account status changed",
+              title:
+                data.result.count === 1 && data.result.results[0].summary
+                  ? data.result.results[0].summary
+                  : props.operation === "enable"
+                    ? "System accounts enabled"
+                    : "System accounts disabled",
               variant: "success",
             })
           );

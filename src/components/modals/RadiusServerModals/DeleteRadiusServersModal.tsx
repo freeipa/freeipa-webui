@@ -122,7 +122,10 @@ const DeleteRadiusServersModal = (props: DeleteRadiusServersModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-radius-servers-success",
-                title: "RADIUS servers removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "RADIUS servers removed",
                 variant: "success",
               })
             );

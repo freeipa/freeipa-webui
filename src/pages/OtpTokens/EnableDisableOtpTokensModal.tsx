@@ -54,7 +54,12 @@ const EnableDisableOtpTokensModal = (
           dispatch(
             addAlert({
               name: "success",
-              title: "OTP tokens status changed",
+              title:
+                data.result.count === 1 && data.result.results[0].summary
+                  ? data.result.results[0].summary
+                  : props.operation === "enable"
+                    ? "OTP tokens enabled"
+                    : "OTP tokens disabled",
               variant: "success",
             })
           );

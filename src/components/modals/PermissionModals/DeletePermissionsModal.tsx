@@ -127,7 +127,10 @@ const DeletePermissionsModal = (props: DeletePermissionsModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-permissions-success",
-                title: "Permissions removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Permissions removed",
                 variant: "success",
               })
             );

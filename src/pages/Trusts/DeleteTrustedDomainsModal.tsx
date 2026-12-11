@@ -92,7 +92,7 @@ const DeleteTrustedDomainsModal = (props: DeleteTrustedDomainsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-trusted-domains-success",
-                  title: "Domains deleted",
+                  title: result.summary || "Domains deleted",
                   variant: "success",
                 })
               );

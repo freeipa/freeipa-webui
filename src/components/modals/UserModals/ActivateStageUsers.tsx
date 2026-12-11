@@ -13,7 +13,7 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 // Tables
 import UsersDisplayTable from "src/components/tables/UsersDisplayTable";
 // RPC
-import { ErrorResult } from "src/services/rpc";
+import { BatchRPCResponse, ErrorResult } from "src/services/rpc";
 import { useActivateUserMutation } from "src/services/rpcUsers";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
@@ -80,13 +80,19 @@ const ActivateStageUsers = (props: PropsToActivateUsers) => {
     activateUsersCommand(usersToActivatePayload).then((response) => {
       if ("data" in response) {
         if (response.data?.result) {
+          // Batch response (the mutation is typed as a single command)
+          const result = response.data
+            .result as unknown as BatchRPCResponse["result"];
           // Close modal
           props.handleModalToggle();
           // Set alert: success
           dispatch(
             addAlert({
               name: "activate-users-success",
-              title: response.data.result.count + " users activated",
+              title:
+                result.count === 1 && result.results[0].summary
+                  ? result.results[0].summary
+                  : result.count + " users activated",
               variant: "success",
             })
           );

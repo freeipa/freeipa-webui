@@ -122,7 +122,10 @@ const DeletePrivilegesModal = (props: DeletePrivilegesModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-privileges-success",
-                title: "Privileges removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Privileges removed",
                 variant: "success",
               })
             );

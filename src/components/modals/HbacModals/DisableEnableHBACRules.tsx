@@ -131,6 +131,9 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
     // Prepare rule params
     const idsToChangeStatusPayload: Command[] = [];
     const changeStatusParams = {};
+    const fallbackTitle = props.optionSelected
+      ? "HBAC rule disabled"
+      : "HBAC rule enabled";
     const option = props.optionSelected
       ? "hbacrule_disable"
       : "hbacrule_enable";
@@ -153,6 +156,10 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
           const error = data.error as FetchBaseQueryError | SerializedError;
 
           if (result) {
+            const successTitle =
+              result.count === 1 && result.results[0].summary
+                ? result.results[0].summary
+                : fallbackTitle;
             if ("error" in result.results[0] && result.results[0].error) {
               const errorData = {
                 code: result.results[0].error_code,
@@ -181,7 +188,7 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
                   dispatch(
                     addAlert({
                       name: "enable-hbacrule-success",
-                      title: "HBAC rule enabled",
+                      title: successTitle,
                       variant: "success",
                     })
                   );
@@ -193,7 +200,7 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
                   dispatch(
                     addAlert({
                       name: "disable-hbacrule-success",
-                      title: "HBAC rule disabled",
+                      title: successTitle,
                       variant: "success",
                     })
                   );
@@ -235,11 +242,8 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
             // Set alert: success
             dispatch(
               addAlert({
-                name: "enable-hbacrule-success",
-                title:
-                  "Enabled HBAC rule '" +
-                  props.selectedRulesData.selectedRules[0].cn +
-                  "'",
+                name: action + "-hbacrule-success",
+                title: response.data.result.summary || fallbackTitle,
                 variant: "success",
               })
             );

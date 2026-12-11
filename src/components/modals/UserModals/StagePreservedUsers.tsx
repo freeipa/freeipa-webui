@@ -150,7 +150,10 @@ const StagePreservedUsers = (props: PropsToStagePreservedUsers) => {
             dispatch(
               addAlert({
                 name: "stage-users-success",
-                title: "Users staged",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Users staged",
                 variant: "success",
               })
             );

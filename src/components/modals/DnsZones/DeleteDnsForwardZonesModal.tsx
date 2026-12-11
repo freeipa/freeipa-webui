@@ -123,7 +123,10 @@ const DeleteDnsForwardZonesModal = (props: DeleteDnsForwardZonesModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-dnsforwardzones-success",
-                  title: "DNS forward zones removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "DNS forward zones removed",
                   variant: "success",
                 })
               );

@@ -155,7 +155,10 @@ const DeleteUserGroups = (props: PropsToDeleteGroups) => {
               dispatch(
                 addAlert({
                   name: "remove-user-groups-success",
-                  title: "User groups removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "User groups removed",
                   variant: "success",
                 })
               );

@@ -181,7 +181,10 @@ const DisableEnableSudoRules = (props: PropsToDisableEnableRules) => {
                   dispatch(
                     addAlert({
                       name: "enable-sudorule-success",
-                      title: "Sudo rule enabled",
+                      title:
+                        result.count === 1 && result.results[0].summary
+                          ? result.results[0].summary
+                          : "Sudo rule enabled",
                       variant: "success",
                     })
                   );
@@ -193,7 +196,10 @@ const DisableEnableSudoRules = (props: PropsToDisableEnableRules) => {
                   dispatch(
                     addAlert({
                       name: "disable-sudorule-success",
-                      title: "Sudo rule disabled",
+                      title:
+                        result.count === 1 && result.results[0].summary
+                          ? result.results[0].summary
+                          : "Sudo rule disabled",
                       variant: "success",
                     })
                   );
@@ -233,15 +239,14 @@ const DisableEnableSudoRules = (props: PropsToDisableEnableRules) => {
             // Close modal
             closeModal();
             // Set alert: success
-            const operation = props.optionSelected ? "Disabled" : "Enabled";
             dispatch(
               addAlert({
                 name: "enabledisable-sudorule-success",
                 title:
-                  operation +
-                  " Sudo rule '" +
-                  props.selectedRulesData.selectedRules[0].cn +
-                  "'",
+                  response.data.result.summary ||
+                  (props.optionSelected
+                    ? "Sudo rule disabled"
+                    : "Sudo rule enabled"),
                 variant: "success",
               })
             );
