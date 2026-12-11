@@ -10,6 +10,7 @@ import {
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import {
   DeleteDnsRecordPayload,
@@ -144,7 +145,12 @@ const DeleteDnsRecordsModal = (props: DeleteDnsRecordsModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-dnsrecords-success",
-                title: "DNS records removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "DNS record",
+                  "DNS records",
+                  payload.dataToDelete
+                ),
                 variant: "success",
               })
             );
@@ -198,7 +204,12 @@ const DeleteDnsRecordsModal = (props: DeleteDnsRecordsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-dnsrecords-success",
-                  title: "DNS records removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "DNS record",
+                    "DNS records",
+                    payload.recordNames
+                  ),
                   variant: "success",
                 })
               );

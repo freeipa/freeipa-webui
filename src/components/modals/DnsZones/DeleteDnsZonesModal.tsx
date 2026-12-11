@@ -10,6 +10,7 @@ import {
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import { useDnsZoneDeleteMutation } from "src/services/rpcDnsZones";
 // Data types
@@ -122,7 +123,12 @@ const DeleteDnsZonesModal = (props: DeleteDnsZonesModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-dnszones-success",
-                title: "DNS zones removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "DNS zone",
+                  "DNS zones",
+                  elementsToDelete
+                ),
                 variant: "success",
               })
             );

@@ -7,6 +7,7 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
@@ -122,7 +123,12 @@ const DeleteRolesModal = (props: DeleteRolesModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-roles-success",
-                title: "Roles removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "role",
+                  "Roles",
+                  props.elementsToDelete.map((role) => role.cn)
+                ),
                 variant: "success",
               })
             );

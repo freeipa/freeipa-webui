@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -155,7 +156,12 @@ const DeleteHostGroups = (props: PropsToDeleteGroups) => {
               dispatch(
                 addAlert({
                   name: "remove-hostgroups-success",
-                  title: "Host groups removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "host group",
+                    "Host groups",
+                    props.selectedGroupsData.selectedGroups.map((g) => g.cn)
+                  ),
                   variant: "success",
                 })
               );

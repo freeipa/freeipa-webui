@@ -24,6 +24,7 @@ import { ErrorData } from "src/utils/datatypes/globalDataTypes";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 
 interface ButtonsData {
   updateIsEnableButtonDisabled: (value: boolean) => void;
@@ -131,6 +132,12 @@ const DisableEnableSudoRules = (props: PropsToDisableEnableRules) => {
     // Prepare rule params
     const idsToChangeStatusPayload: Command[] = [];
     const changeStatusParams = {};
+    const successTitle = opAlertTitle(
+      props.optionSelected ? "Disabled" : "Enabled",
+      "Sudo rule",
+      "Sudo rules",
+      selectedRules.map((rule) => rule.cn)
+    );
     const option = props.optionSelected
       ? "sudorule_disable"
       : "sudorule_enable";
@@ -181,7 +188,7 @@ const DisableEnableSudoRules = (props: PropsToDisableEnableRules) => {
                   dispatch(
                     addAlert({
                       name: "enable-sudorule-success",
-                      title: "Sudo rule enabled",
+                      title: successTitle,
                       variant: "success",
                     })
                   );
@@ -193,7 +200,7 @@ const DisableEnableSudoRules = (props: PropsToDisableEnableRules) => {
                   dispatch(
                     addAlert({
                       name: "disable-sudorule-success",
-                      title: "Sudo rule disabled",
+                      title: successTitle,
                       variant: "success",
                     })
                   );
@@ -233,15 +240,10 @@ const DisableEnableSudoRules = (props: PropsToDisableEnableRules) => {
             // Close modal
             closeModal();
             // Set alert: success
-            const operation = props.optionSelected ? "Disabled" : "Enabled";
             dispatch(
               addAlert({
                 name: "enabledisable-sudorule-success",
-                title:
-                  operation +
-                  " Sudo rule '" +
-                  props.selectedRulesData.selectedRules[0].cn +
-                  "'",
+                title: successTitle,
                 variant: "success",
               })
             );

@@ -8,6 +8,7 @@ import {
 } from "@patternfly/react-core";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import { useDnsForwardZoneDeleteMutation } from "src/services/rpcDnsForwardZones";
 // Data types
@@ -123,7 +124,12 @@ const DeleteDnsForwardZonesModal = (props: DeleteDnsForwardZonesModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-dnsforwardzones-success",
-                  title: "DNS forward zones removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "DNS forward zone",
+                    "DNS forward zones",
+                    elementsToDelete
+                  ),
                   variant: "success",
                 })
               );

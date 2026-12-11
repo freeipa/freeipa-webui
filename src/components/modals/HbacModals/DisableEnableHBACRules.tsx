@@ -22,6 +22,7 @@ import ErrorModal from "src/components/modals/ErrorModal";
 import { ErrorData } from "src/utils/datatypes/globalDataTypes";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
 
@@ -131,6 +132,12 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
     // Prepare rule params
     const idsToChangeStatusPayload: Command[] = [];
     const changeStatusParams = {};
+    const successTitle = opAlertTitle(
+      props.optionSelected ? "Disabled" : "Enabled",
+      "HBAC rule",
+      "HBAC rules",
+      selectedRules.map((rule) => rule.cn)
+    );
     const option = props.optionSelected
       ? "hbacrule_disable"
       : "hbacrule_enable";
@@ -181,7 +188,7 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
                   dispatch(
                     addAlert({
                       name: "enable-hbacrule-success",
-                      title: "HBAC rule enabled",
+                      title: successTitle,
                       variant: "success",
                     })
                   );
@@ -193,7 +200,7 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
                   dispatch(
                     addAlert({
                       name: "disable-hbacrule-success",
-                      title: "HBAC rule disabled",
+                      title: successTitle,
                       variant: "success",
                     })
                   );
@@ -235,11 +242,8 @@ const DisableEnableHBACRules = (props: PropsToDisableEnableHBACRules) => {
             // Set alert: success
             dispatch(
               addAlert({
-                name: "enable-hbacrule-success",
-                title:
-                  "Enabled HBAC rule '" +
-                  props.selectedRulesData.selectedRules[0].cn +
-                  "'",
+                name: action + "-hbacrule-success",
+                title: successTitle,
                 variant: "success",
               })
             );

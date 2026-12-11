@@ -7,6 +7,7 @@ import ModalWithFormLayout from "../layouts/ModalWithFormLayout";
 import DeletedElementsTable from "../../components/tables/DeletedElementsTable";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -155,7 +156,14 @@ const DeleteServices = (props: PropsToDeleteServices) => {
               dispatch(
                 addAlert({
                   name: "remove-services-success",
-                  title: "Services removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "service",
+                    "Services",
+                    props.selectedServicesData.selectedElements.map(
+                      (s) => s.krbcanonicalname
+                    )
+                  ),
                   variant: "success",
                 })
               );

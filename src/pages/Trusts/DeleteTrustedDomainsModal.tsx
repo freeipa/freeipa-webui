@@ -5,6 +5,7 @@ import { Button, Content, ContentVariants } from "@patternfly/react-core";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import {
   DeleteTrustedDomainsPayload,
@@ -79,7 +80,8 @@ const DeleteTrustedDomainsModal = (props: DeleteTrustedDomainsModalProps) => {
         if ("data" in response && response.data !== undefined) {
           const results: BatchResult[] = response.data.result.results;
 
-          results.forEach((result) => {
+          // Batch results keep request order: one toast per domain
+          results.forEach((result, index) => {
             if ("error" in result && result.error) {
               dispatch(
                 addAlert({
@@ -92,7 +94,9 @@ const DeleteTrustedDomainsModal = (props: DeleteTrustedDomainsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-trusted-domains-success",
-                  title: "Domains deleted",
+                  title: opAlertTitle("Deleted", "domain", "Domains", [
+                    elementsToDelete[index],
+                  ]),
                   variant: "success",
                 })
               );

@@ -26,6 +26,7 @@ import { ErrorData, User } from "src/utils/datatypes/globalDataTypes";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Routing
 import { useNavigate } from "react-router";
 
@@ -241,11 +242,14 @@ const DeleteUsers = (props: PropsToDeleteUsers) => {
             props.onRefresh();
 
             // Show alert: success
+            const uids = usersToDelete.map((user) =>
+              Array.isArray(user.uid) ? user.uid[0] : user.uid
+            );
             if (isDeleteChecked) {
               dispatch(
                 addAlert({
                   name: "remove-users-success",
-                  title: "Users removed",
+                  title: opAlertTitle("Removed", "user", "Users", uids),
                   variant: "success",
                 })
               );
@@ -253,7 +257,7 @@ const DeleteUsers = (props: PropsToDeleteUsers) => {
               dispatch(
                 addAlert({
                   name: "preserve-users-success",
-                  title: "Users preserved",
+                  title: opAlertTitle("Preserved", "user", "Users", uids),
                   variant: "success",
                 })
               );

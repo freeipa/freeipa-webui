@@ -11,6 +11,7 @@ import useApiError from "src/hooks/useApiErrorModals";
 import { useAppDispatch } from "src/store/hooks";
 // RPC
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { useDeleteAutomountLocationsMutation } from "src/services/rpcAutomountLocations";
 // Data types
 import {
@@ -79,7 +80,12 @@ const DeleteAutomountLocationsModal = (
               dispatch(
                 addAlert({
                   name: "remove-automount-locations-success",
-                  title: "Automount locations removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "automount location",
+                    "Automount locations",
+                    elementsToDelete
+                  ),
                   variant: "success",
                 })
               );

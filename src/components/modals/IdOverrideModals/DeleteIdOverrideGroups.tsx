@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -153,7 +154,12 @@ const DeleteIdOverrideGroupsModal = (props: PropsToDelete) => {
             dispatch(
               addAlert({
                 name: "remove-id-override-groups-success",
-                title: "Override groups removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "override group",
+                  "Override groups",
+                  props.selectedData.selectedGroups
+                ),
                 variant: "success",
               })
             );

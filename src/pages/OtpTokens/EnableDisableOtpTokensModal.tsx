@@ -5,6 +5,7 @@ import { Button } from "@patternfly/react-core";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import {
   OtpTokensModifyPayload,
@@ -54,7 +55,12 @@ const EnableDisableOtpTokensModal = (
           dispatch(
             addAlert({
               name: "success",
-              title: "OTP tokens status changed",
+              title: opAlertTitle(
+                props.operation === "enable" ? "Enabled" : "Disabled",
+                "OTP token",
+                "OTP tokens",
+                props.elementsList
+              ),
               variant: "success",
             })
           );

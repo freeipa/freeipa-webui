@@ -11,6 +11,7 @@ import useApiError from "src/hooks/useApiErrorModals";
 import { useAppDispatch } from "src/store/hooks";
 // RPC
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { useDeleteSelinuxUserMapsMutation } from "src/services/rpcSelinuxUserMaps";
 // Data types
 import { ErrorData, SELinuxUserMap } from "src/utils/datatypes/globalDataTypes";
@@ -75,7 +76,12 @@ const DeleteSelinuxUserMapsModal = (props: DeleteSelinuxUserMapsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-selinux-user-maps-success",
-                  title: "SELinux user maps removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "SELinux user map",
+                    "SELinux user maps",
+                    elementsToDelete
+                  ),
                   variant: "success",
                 })
               );

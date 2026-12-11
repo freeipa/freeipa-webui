@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -155,7 +156,12 @@ const DeleteHBACService = (props: PropsToDeleteServices) => {
               dispatch(
                 addAlert({
                   name: "remove-hbacservices-success",
-                  title: "HBAC services removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "HBAC service",
+                    "HBAC services",
+                    props.selectedServicesData.selectedServices.map((s) => s.cn)
+                  ),
                   variant: "success",
                 })
               );

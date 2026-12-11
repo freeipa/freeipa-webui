@@ -5,6 +5,7 @@ import { Button } from "@patternfly/react-core";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import {
   useDnsZoneDisableMutation,
@@ -49,7 +50,12 @@ const EnableDisableDnsZonesModal = (props: EnableDisableDnsZonesModalProps) => {
           dispatch(
             addAlert({
               name: "success",
-              title: "DNS zone status changed",
+              title: opAlertTitle(
+                props.operation === "enable" ? "Enabled" : "Disabled",
+                "DNS zone",
+                "DNS zones",
+                props.elementsList
+              ),
               variant: "success",
             })
           );

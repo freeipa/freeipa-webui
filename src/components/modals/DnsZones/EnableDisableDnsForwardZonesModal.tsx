@@ -3,6 +3,7 @@ import React from "react";
 import { Button } from "@patternfly/react-core";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import {
   useDnsForwardZoneDisableMutation,
@@ -49,7 +50,12 @@ const EnableDisableDnsForwardZonesModal = (
           dispatch(
             addAlert({
               name: props.operation + "-dnsforwardzones-success",
-              title: "DNS forward zone status changed",
+              title: opAlertTitle(
+                props.operation === "enable" ? "Enabled" : "Disabled",
+                "DNS forward zone",
+                "DNS forward zones",
+                props.elementsList
+              ),
               variant: "success",
             })
           );

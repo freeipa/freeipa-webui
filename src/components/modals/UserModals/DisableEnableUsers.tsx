@@ -24,6 +24,7 @@ import { ErrorData } from "src/utils/datatypes/globalDataTypes";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 
 interface ButtonsData {
   updateIsEnableButtonDisabled: (value: boolean) => void;
@@ -65,6 +66,13 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
   const action = !props.optionSelected ? "enable" : "disable";
 
   const users = props.selectedUsersData.selectedUsers.map((user) => user.uid);
+
+  const successTitle = opAlertTitle(
+    action === "enable" ? "Enabled" : "Disabled",
+    "user account",
+    "Users",
+    users
+  );
 
   // List of fields
   const fields = [
@@ -187,7 +195,7 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
                     dispatch(
                       addAlert({
                         name: "enable-user-success",
-                        title: "Users enabled",
+                        title: successTitle,
                         variant: "success",
                       })
                     );
@@ -199,7 +207,7 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
                     dispatch(
                       addAlert({
                         name: "disable-user-success",
-                        title: "Users disabled",
+                        title: successTitle,
                         variant: "success",
                       })
                     );
@@ -242,11 +250,8 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
             // Set alert: success
             dispatch(
               addAlert({
-                name: "enable-user-success",
-                title:
-                  "Enabled user account '" +
-                  props.selectedUsersData.selectedUsers[0].uid +
-                  "'",
+                name: action + "-user-success",
+                title: successTitle,
                 variant: "success",
               })
             );
@@ -261,7 +266,7 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
             const errorMessage = response.data.error as ErrorResult;
             dispatch(
               addAlert({
-                name: "enable-user-error",
+                name: action + "-user-error",
                 title: errorMessage.message,
                 variant: "danger",
               })

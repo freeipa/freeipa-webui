@@ -12,6 +12,7 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
@@ -173,7 +174,14 @@ const DeleteHosts = (props: PropsToDeleteHosts) => {
             dispatch(
               addAlert({
                 name: "remove-hosts-success",
-                title: "Hosts removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "host",
+                  "Hosts",
+                  props.selectedHostsData.selectedHosts.map((h) =>
+                    Array.isArray(h.fqdn) ? h.fqdn[0] : h.fqdn
+                  )
+                ),
                 variant: "success",
               })
             );

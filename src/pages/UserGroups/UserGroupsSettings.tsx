@@ -25,6 +25,7 @@ import { asRecord } from "../../utils/hostUtils";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import useUpdateRoute from "src/hooks/useUpdateRoute";
 // Data types
 import { UserGroup, PwPolicy } from "../../utils/datatypes/globalDataTypes";
@@ -223,7 +224,7 @@ const UserGroupsSettings = (props: PropsToGroupsSettings) => {
           dispatch(
             addAlert({
               name: "remove-usergroup-success",
-              title: "User group removed",
+              title: opAlertTitle("Removed", "user group", "User groups", [cn]),
               variant: "success",
             })
           );

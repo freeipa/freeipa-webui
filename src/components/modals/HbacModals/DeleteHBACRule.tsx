@@ -7,6 +7,7 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
@@ -155,7 +156,12 @@ const DeleteHBACRule = (props: PropsToDeleteRules) => {
               dispatch(
                 addAlert({
                   name: "remove-hbacrules-success",
-                  title: "HBAC rules removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "HBAC rule",
+                    "HBAC rules",
+                    props.selectedRulesData.selectedRules.map((r) => r.cn)
+                  ),
                   variant: "success",
                 })
               );
