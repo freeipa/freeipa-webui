@@ -38,6 +38,7 @@ import {
   Command,
   getBatchCommand,
   getCommand,
+  getCommandNoVersion,
   BatchRPCResponse,
   FindRPCResponse,
 } from "./rpc";
@@ -88,7 +89,9 @@ const extendedApi = api.injectEndpoints({
           params: [[searchValue], { pkey_only: true, sizelimit, version: apiVersionUsed }],
         };
 
-        const findResult = await fetchWithBQ(getCommand(findCommand));
+        // getCommandNoVersion: getCommand would overwrite `version` with
+        // API_VERSION_BACKUP, mismatching the batch below
+        const findResult = await fetchWithBQ(getCommandNoVersion(findCommand));
         if (findResult.error) return { error: findResult.error };
 
         const findResponse = findResult.data as FindRPCResponse;
@@ -107,11 +110,12 @@ const extendedApi = api.injectEndpoints({
         }));
 
         const showResult = await fetchWithBQ(getBatchCommand(showCommands, apiVersionUsed));
-        const response = showResult.data as BatchRPCResponse;
-        if (response) {
-          response.result.totalCount = totalCount;
-        }
+        // Transport failure (network error, HTTP 401/5xx): `data` is undefined.
+        // Return the error, or RTK Query records a success with no data.
+        if (showResult.error) return { error: showResult.error };
 
+        const response = showResult.data as BatchRPCResponse;
+        response.result.totalCount = totalCount;
         return { data: response };
       },
     }),
@@ -185,6 +189,18 @@ export const {
   useMyEntityModMutation,
 } = extendedApi;
 ```
+
+## Error Handling in List Queries
+
+IPA reports failures at three levels, and the template only handles the first:
+
+| Failure | What `fetchWithBQ` returns | Handled by template |
+|---------|---------------------------|---------------------|
+| Transport (network error, HTTP 401/5xx) | `error` set, `data` undefined | Yes |
+| Whole command/batch rejected by IPA | HTTP 200, `error` set inside `data` | No |
+| Single command inside a batch fails | HTTP 200, error in `data.result.results[i].error` | No |
+
+IPA-level errors (rows 2–3) arrive as successful responses, so they are not RTK Query errors. Don't turn them into query errors in a single endpoint: main pages currently redirect to `/login` on any query error.
 
 ## FreeIPA API Command Naming Convention
 
