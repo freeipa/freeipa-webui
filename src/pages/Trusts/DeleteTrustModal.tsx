@@ -11,6 +11,7 @@ import useApiError from "src/hooks/useApiErrorModals";
 import { useAppDispatch } from "src/store/hooks";
 // RPC
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { useDeleteTrustsMutation } from "src/services/rpcTrusts";
 // Data types
 import { ErrorData, Trust } from "src/utils/datatypes/globalDataTypes";
@@ -78,7 +79,12 @@ const DeleteTrustModal = (props: DeleteTrustModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-trusts-success",
-                  title: "Trusts removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "trust",
+                    "Trusts",
+                    elementsToDelete
+                  ),
                   variant: "success",
                 })
               );

@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -155,7 +156,14 @@ const DeleteSudoCmdGroups = (props: PropsToDeleteRules) => {
               dispatch(
                 addAlert({
                   name: "remove-sudo-command-groups-success",
-                  title: "Sudo command groups removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "sudo command group",
+                    "Sudo command groups",
+                    props.selectedCmdGroupsData.selectedCmdGroups.map(
+                      (g) => g.cn
+                    )
+                  ),
                   variant: "success",
                 })
               );

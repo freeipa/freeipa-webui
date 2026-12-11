@@ -3,6 +3,7 @@ import { Content, ContentVariants, Button } from "@patternfly/react-core";
 import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
@@ -140,7 +141,12 @@ const DeleteDelegationsModal = (props: DeleteDelegationsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-delegations-success",
-                  title: "Delegations removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "delegation",
+                    "Delegations",
+                    props.elementsToDelete.map((d) => d.aciname)
+                  ),
                   variant: "success",
                 })
               );

@@ -7,6 +7,7 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
@@ -149,7 +150,12 @@ const DeleteSystemAccountsModal = (props: DeleteSystemAccountsModalProps) => {
           dispatch(
             addAlert({
               name: "remove-sysaccounts-success",
-              title: "System accounts removed",
+              title: opAlertTitle(
+                "Removed",
+                "system account",
+                "System accounts",
+                props.elementsToDelete.map((a) => a.uid)
+              ),
               variant: "success",
             })
           );

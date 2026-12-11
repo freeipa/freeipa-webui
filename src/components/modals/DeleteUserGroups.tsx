@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -155,7 +156,12 @@ const DeleteUserGroups = (props: PropsToDeleteGroups) => {
               dispatch(
                 addAlert({
                   name: "remove-user-groups-success",
-                  title: "User groups removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "user group",
+                    "User groups",
+                    props.selectedGroupsData.selectedGroups.map((g) => g.cn)
+                  ),
                   variant: "success",
                 })
               );

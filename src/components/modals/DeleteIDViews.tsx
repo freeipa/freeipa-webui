@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -155,7 +156,14 @@ const DeleteIDViewsModal = (props: PropsToDeleteViews) => {
               dispatch(
                 addAlert({
                   name: "remove-id-views-success",
-                  title: "ID views removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "ID view",
+                    "ID views",
+                    props.selectedViewsData.selectedViews.map((v) =>
+                      Array.isArray(v.cn) ? v.cn[0] : v.cn
+                    )
+                  ),
                   variant: "success",
                 })
               );

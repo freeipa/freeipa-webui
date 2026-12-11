@@ -8,6 +8,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // RPC
@@ -151,7 +152,12 @@ const DeleteModal = (props: PropsToDelete) => {
             dispatch(
               addAlert({
                 name: "remove-pwpolicy-success",
-                title: "Password policies removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "password policy",
+                  "Password policies",
+                  elementsToDelete
+                ),
                 variant: "success",
               })
             );

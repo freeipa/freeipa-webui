@@ -5,6 +5,7 @@ import { Button, Content, ContentVariants } from "@patternfly/react-core";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import { useMultipleCertMapRuleDeleteMutation } from "src/services/rpcCertMapping";
 // Data types
@@ -117,7 +118,12 @@ const DeleteMultipleRulesModal = (props: DeleteMultipleRulesModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-certrules-success",
-                title: "Certificate identity provider rules removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "certificate identity mapping rule",
+                  "Certificate identity provider rules",
+                  elementsToDelete
+                ),
                 variant: "success",
               })
             );

@@ -7,6 +7,7 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
@@ -158,7 +159,12 @@ const DeleteHBACServiceGroup = (props: PropsToDeleteServices) => {
               dispatch(
                 addAlert({
                   name: "remove-hbacservicegroups-success",
-                  title: "HBAC service groups removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "HBAC service group",
+                    "HBAC service groups",
+                    props.selectedServicesData.selectedServices.map((s) => s.cn)
+                  ),
                   variant: "success",
                 })
               );

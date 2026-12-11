@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -111,7 +112,12 @@ const DeleteRule = (props: PropsToDeleteRule) => {
           dispatch(
             addAlert({
               name: "delete-rule-success",
-              title: "The selected rules have been removed successfully",
+              title: opAlertTitle(
+                "Removed",
+                "automember rule",
+                "Automember rules",
+                rulesToDelete
+              ),
               variant: "success",
             })
           );

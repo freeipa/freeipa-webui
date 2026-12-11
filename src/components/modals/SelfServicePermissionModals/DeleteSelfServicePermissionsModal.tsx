@@ -3,6 +3,7 @@ import { Content, ContentVariants, Button } from "@patternfly/react-core";
 import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
@@ -122,7 +123,12 @@ const DeleteSelfServicePermissionsModal = (
               dispatch(
                 addAlert({
                   name: "remove-self-service-permissions-success",
-                  title: "Self-service permissions removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "self-service permission",
+                    "Self-service permissions",
+                    props.elementsToDelete.map((p) => p.aciname)
+                  ),
                   variant: "success",
                 })
               );

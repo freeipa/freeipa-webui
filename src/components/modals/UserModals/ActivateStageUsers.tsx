@@ -19,6 +19,7 @@ import { useActivateUserMutation } from "src/services/rpcUsers";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 
 interface PropsToActivateUsers {
   show: boolean;
@@ -86,7 +87,14 @@ const ActivateStageUsers = (props: PropsToActivateUsers) => {
           dispatch(
             addAlert({
               name: "activate-users-success",
-              title: response.data.result.count + " users activated",
+              title:
+                usersToActivatePayload.length === 1
+                  ? opAlertTitle("Activated", "user", "Users", [
+                      Array.isArray(usersToActivatePayload[0].uid)
+                        ? usersToActivatePayload[0].uid[0]
+                        : usersToActivatePayload[0].uid,
+                    ])
+                  : response.data.result.count + " users activated",
               variant: "success",
             })
           );

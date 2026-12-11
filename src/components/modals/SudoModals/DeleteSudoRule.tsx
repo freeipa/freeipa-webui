@@ -9,6 +9,7 @@ import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { SerializedError } from "@reduxjs/toolkit";
 // Data types
@@ -159,7 +160,12 @@ const DeleteSudoRule = (props: PropsToDeleteRules) => {
               dispatch(
                 addAlert({
                   name: "remove-sudorules-success",
-                  title: "Sudo rules removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "sudo rule",
+                    "Sudo rules",
+                    props.selectedRulesData.selectedRules.map((r) => r.cn)
+                  ),
                   variant: "success",
                 })
               );

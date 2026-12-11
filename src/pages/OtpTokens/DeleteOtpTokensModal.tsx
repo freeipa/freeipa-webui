@@ -10,6 +10,7 @@ import {
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import { useDeleteOtpTokensMutation } from "src/services/rpcOtpTokens";
 // Data types
@@ -122,7 +123,12 @@ const DeleteOtpTokensModal = (props: DeleteOtpTokensModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-otp-tokens-success",
-                  title: "OTP tokens removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "OTP token",
+                    "OTP tokens",
+                    elementsToDelete as string[]
+                  ),
                   variant: "success",
                 })
               );

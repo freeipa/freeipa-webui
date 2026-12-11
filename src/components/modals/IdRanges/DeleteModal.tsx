@@ -16,6 +16,7 @@ import { ErrorData, IdRange } from "src/utils/datatypes/globalDataTypes";
 import ErrorModal from "src/components/modals/ErrorModal";
 // Redux
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 import { useAppDispatch } from "src/store/hooks";
 
 interface ButtonsData {
@@ -151,7 +152,12 @@ const DeleteModal = (props: PropsToDelete) => {
               dispatch(
                 addAlert({
                   name: "remove-idranges-success",
-                  title: "ID ranges removed",
+                  title: opAlertTitle(
+                    "Removed",
+                    "ID range",
+                    "ID ranges",
+                    elementsToDelete
+                  ),
                   variant: "success",
                 })
               );

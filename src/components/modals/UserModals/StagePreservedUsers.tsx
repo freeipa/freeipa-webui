@@ -23,6 +23,7 @@ import { ErrorData } from "src/utils/datatypes/globalDataTypes";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 
 interface PropsToStagePreservedUsers {
   show: boolean;
@@ -143,6 +144,9 @@ const StagePreservedUsers = (props: PropsToStagePreservedUsers) => {
             // Handle error
             handleAPIError(error);
           } else {
+            const uids = props.selectedUsers.map((user) =>
+              Array.isArray(user.uid) ? user.uid[0] : user.uid
+            );
             // Reset selected values
             props.clearSelectedUsers();
 
@@ -150,7 +154,7 @@ const StagePreservedUsers = (props: PropsToStagePreservedUsers) => {
             dispatch(
               addAlert({
                 name: "stage-users-success",
-                title: "Users staged",
+                title: opAlertTitle("Staged", "user", "Users", uids),
                 variant: "success",
               })
             );

@@ -4,6 +4,7 @@ import { Button } from "@patternfly/react-core";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import {
   useMultipleCertMapRuleDisableMutation,
@@ -46,7 +47,12 @@ const EnableDisableMultipleRulesModal = (
           dispatch(
             addAlert({
               name: "success",
-              title: "Rule status changed",
+              title: opAlertTitle(
+                props.operation === "enable" ? "Enabled" : "Disabled",
+                "certificate mapping rule",
+                "Certificate mapping rules",
+                props.elementsList
+              ),
               variant: "success",
             })
           );

@@ -4,6 +4,7 @@ import { Button } from "@patternfly/react-core";
 import { useAppDispatch } from "src/store/hooks";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // RPC
 import {
   DisableEnableTrustDomainPayload,
@@ -44,7 +45,8 @@ const EnableDisableTrustedDomainsModal = (
         if ("data" in response && response.data !== undefined) {
           const results: BatchResult[] = response.data.result.results;
 
-          results.forEach((result) => {
+          // Batch results keep request order: one toast per domain
+          results.forEach((result, index) => {
             if ("error" in result && result.error) {
               dispatch(
                 addAlert({
@@ -57,7 +59,12 @@ const EnableDisableTrustedDomainsModal = (
               dispatch(
                 addAlert({
                   name: "success",
-                  title: `Domains ${props.operation}ed`,
+                  title: opAlertTitle(
+                    props.operation === "enable" ? "Enabled" : "Disabled",
+                    "domain",
+                    "Domains",
+                    [props.domainNames[index]]
+                  ),
                   variant: "success",
                 })
               );

@@ -7,6 +7,7 @@ import ModalWithFormLayout from "src/components/layouts/ModalWithFormLayout";
 import DeletedElementsTable from "src/components/tables/DeletedElementsTable";
 // Hooks
 import { addAlert } from "src/store/Global/alerts-slice";
+import { opAlertTitle } from "src/utils/alertUtils";
 // Redux
 import { useAppDispatch } from "src/store/hooks";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
@@ -127,7 +128,12 @@ const DeletePermissionsModal = (props: DeletePermissionsModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-permissions-success",
-                title: "Permissions removed",
+                title: opAlertTitle(
+                  "Removed",
+                  "permission",
+                  "Permissions",
+                  props.elementsToDelete.map((permission) => permission.cn)
+                ),
                 variant: "success",
               })
             );
