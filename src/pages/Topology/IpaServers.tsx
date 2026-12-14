@@ -201,7 +201,7 @@ const IpaServers = () => {
                     hasCheckboxes={false}
                     pathname="ipa-servers"
                     showTableRows={!isFetching}
-                    showLink={false}
+                    showLink={true}
                   />
                 )}
               </InnerScrollContainer>
