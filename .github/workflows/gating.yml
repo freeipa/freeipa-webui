@@ -26,7 +26,7 @@ jobs:
           node-version: "22"
 
       - name: Audit dependencies
-        run: npx audit-ci --config audit-ci.json --skip-dev
+        run: npx audit-ci --config audit-ci.json
 
       - name: Cache dependencies
         id: cache-deps
