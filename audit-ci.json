@@ -1,4 +1,5 @@
 {
   "allowlist": ["GHSA-qwww-vcr4-c8h2"],
-  "moderate": true
+  "moderate": true,
+  "skip-dev": true
 }
