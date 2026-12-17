@@ -5,10 +5,15 @@ import { IpaServer } from "src/utils/datatypes/globalDataTypes";
 import { apiToIpaServer } from "src/utils/ipaServerUtils";
 
 /**
- * Topology-related endpoints: useServerFindQuery
+ * Server-related endpoints: useFindServerQuery, useServerShowQuery,
+ *   useServerModMutation, useServerDelMutation, useLocationFindQuery
  *
  * API commands:
  * - server_find: https://freeipa.readthedocs.io/en/latest/api/server_find.html
+ * - server_show: https://freeipa.readthedocs.io/en/latest/api/server_show.html
+ * - server_mod: https://freeipa.readthedocs.io/en/latest/api/server_mod.html
+ * - server_del: https://freeipa.readthedocs.io/en/latest/api/server_del.html
+ * - location_find: https://freeipa.readthedocs.io/en/latest/api/location_find.html
  */
 
 interface ServerFindPayload {
@@ -25,6 +30,12 @@ interface ServerFindPayload {
   sizelimit?: number;
   pkey_only?: boolean;
   version?: string;
+}
+
+export interface ServerModPayload {
+  cn: string;
+  ipalocation_location?: string | [];
+  ipaserviceweight?: string | [];
 }
 
 const extendedApi = api.injectEndpoints({
@@ -67,8 +78,88 @@ const extendedApi = api.injectEndpoints({
         return serversList;
       },
     }),
+    /**
+     * Show server details
+     * @param {string} cn - The server name
+     * @returns {IpaServer} - The server
+     */
+    serverShow: build.query<IpaServer, string>({
+      query: (cn) =>
+        getCommand({
+          method: "server_show",
+          params: [
+            [cn],
+            { all: true, rights: true, version: API_VERSION_BACKUP },
+          ],
+        }),
+      transformResponse: (response: FindRPCResponse) =>
+        apiToIpaServer(response.result.result),
+    }),
+    /**
+     * Update server (location and service weight are the only editable fields)
+     * @param {ServerModPayload} payload - Server name and modified values
+     * @returns {FindRPCResponse} - The response data
+     */
+    serverMod: build.mutation<FindRPCResponse, ServerModPayload>({
+      query: ({ cn, ...modified }) =>
+        getCommand({
+          method: "server_mod",
+          params: [
+            [cn],
+            {
+              all: true,
+              rights: true,
+              version: API_VERSION_BACKUP,
+              ...modified,
+            },
+          ],
+        }),
+    }),
+    /**
+     * Delete server (removes it from the topology)
+     * @param {string} cn - The server name
+     * @returns {FindRPCResponse} - The response data
+     */
+    serverDel: build.mutation<FindRPCResponse, string>({
+      query: (cn) =>
+        getCommand({
+          method: "server_del",
+          params: [[cn], { version: API_VERSION_BACKUP }],
+        }),
+    }),
+    /**
+     * Get the names of all IPA locations
+     * @returns {string[]} - Location names
+     */
+    locationFind: build.query<string[], void>({
+      query: () =>
+        getCommand({
+          method: "location_find",
+          params: [
+            [],
+            { pkey_only: true, sizelimit: 0, version: API_VERSION_BACKUP },
+          ],
+        }),
+      transformResponse: (response: FindRPCResponse) => {
+        const locations = response.result.result as unknown as {
+          idnsname: ({ __dns_name__: string } | string)[];
+        }[];
+        // DNSName values are serialized as { __dns_name__: "..." }
+        return locations.map(({ idnsname }) =>
+          typeof idnsname[0] === "string"
+            ? idnsname[0]
+            : idnsname[0].__dns_name__
+        );
+      },
+    }),
   }),
   overrideExisting: false,
 });
 
-export const { useFindServerQuery } = extendedApi;
+export const {
+  useFindServerQuery,
+  useServerShowQuery,
+  useServerModMutation,
+  useServerDelMutation,
+  useLocationFindQuery,
+} = extendedApi;

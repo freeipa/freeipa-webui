@@ -8,20 +8,32 @@ import { Metadata } from "src/services/types/metadata";
 // ipaObject utils
 import { getParamProperties } from "src/utils/ipaObjectUtils";
 
-export interface PropsToTextInputFromList {
+interface BaseProps {
   dataCy: string;
   name: string;
   elementsList: string[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ipaObject: Record<string, any>;
   metadata: Metadata;
-  onOpenModal: () => void;
-  onRemove: (idx: number) => void;
   isPrincipalAlias?: boolean | false;
-  from: "user" | "host";
+  from: "user" | "host" | "server";
 }
 
-// This is currently only used for principal aliases
+// Handlers are required whenever the 'Add' and 'Delete' buttons are shown
+type ButtonProps =
+  | {
+      hideButtons: true; // Read-only list
+      onOpenModal?: () => void;
+      onRemove?: (idx: number) => void;
+    }
+  | {
+      hideButtons?: false;
+      onOpenModal: () => void;
+      onRemove: (idx: number) => void;
+    };
+
+export type PropsToTextInputFromList = BaseProps & ButtonProps;
+
 const IpaTextInputFromList = (props: PropsToTextInputFromList) => {
   // Get 'readOnly' to determine if the field has permissions to be edited
   const { readOnly, required } = getParamProperties({
@@ -64,38 +76,42 @@ const IpaTextInputFromList = (props: PropsToTextInputFromList) => {
                   readOnlyVariant={"plain"} // This is always read-only
                 />
               </FlexItem>
-              <FlexItem
-                key={element + "-delete-button"}
-                order={{ default: "-1" }}
-                title={
-                  isDisabled(idx)
-                    ? "Can not delete a principal alias that is the same as the canonical alias"
-                    : ""
-                }
-              >
-                <Button
-                  data-cy={props.dataCy + "-button-remove-" + element}
-                  variant="secondary"
-                  size="sm"
-                  name={"remove-principal-alias-" + idx}
-                  onClick={() => props.onRemove(idx)}
-                  isDisabled={readOnly || isDisabled(idx)}
+              {!props.hideButtons && (
+                <FlexItem
+                  key={element + "-delete-button"}
+                  order={{ default: "-1" }}
+                  title={
+                    isDisabled(idx)
+                      ? "Can not delete a principal alias that is the same as the canonical alias"
+                      : ""
+                  }
                 >
-                  Delete
-                </Button>
-              </FlexItem>
+                  <Button
+                    data-cy={props.dataCy + "-button-remove-" + element}
+                    variant="secondary"
+                    size="sm"
+                    name={"remove-principal-alias-" + idx}
+                    onClick={() => props.onRemove?.(idx)}
+                    isDisabled={readOnly || isDisabled(idx)}
+                  >
+                    Delete
+                  </Button>
+                </FlexItem>
+              )}
             </Flex>
           ))}
       </Flex>
-      <SecondaryButton
-        dataCy={props.dataCy + "-button-add"}
-        classname="pf-v6-u-mt-md"
-        name="add-principal-alias"
-        onClickHandler={props.onOpenModal}
-        isDisabled={readOnly}
-      >
-        Add
-      </SecondaryButton>
+      {!props.hideButtons && (
+        <SecondaryButton
+          dataCy={props.dataCy + "-button-add"}
+          classname="pf-v6-u-mt-md"
+          name="add-principal-alias"
+          onClickHandler={props.onOpenModal}
+          isDisabled={readOnly}
+        >
+          Add
+        </SecondaryButton>
+      )}
     </>
   );
 };
