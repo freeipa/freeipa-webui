@@ -27,23 +27,31 @@ import {
   authApi,
   MetaResponse,
   useKrbLoginMutation,
+  useOidcConfigQuery,
   useUserPasswordLoginMutation,
   useX509LoginMutation,
 } from "src/services/rpcAuth";
 // Redux
-import { useAppDispatch } from "src/store/hooks";
+import { useAppDispatch, useAppSelector } from "src/store/hooks";
 // Navigation
 import { useLocation, useNavigate } from "react-router";
 import { Link } from "react-router";
 import { LoginPage } from "./LoginPage";
+// OIDC
+import { initiateOidcLogin } from "src/utils/oidcUtils";
 
 interface StateFromSyncOtpPage {
   alertMessage: string;
 }
 
-const LoginMainPage = () => {
+interface PropsToLoginMainPage {
+  oidcError: string | null;
+}
+
+const LoginMainPage = ({ oidcError }: PropsToLoginMainPage) => {
   // Redux
   const dispatch = useAppDispatch();
+  const ahdapaAvailable = useAppSelector((state) => state.ahdapa.available);
 
   // Navigate
   const navigate = useNavigate();
@@ -65,7 +73,7 @@ const LoginMainPage = () => {
     }
   }, [location.state]);
 
-  const [showHelperText, setShowHelperText] = React.useState(false);
+  const [showHelperText, setShowHelperText] = React.useState(!!oidcError);
   const [username, setUsername] = React.useState("");
   const [isValidUsername, setIsValidUsername] = React.useState(true);
   const [password, setPassword] = React.useState("");
@@ -98,35 +106,42 @@ const LoginMainPage = () => {
   const [onUserPwdLogin] = useUserPasswordLoginMutation();
   const [onKrbLogin] = useKrbLoginMutation();
   const [onCertLogin] = useX509LoginMutation();
+  const {
+    data: oidcConfig,
+    isError: oidcConfigError,
+    refetch: refetchOidcConfig,
+  } = useOidcConfigQuery(undefined, { skip: !ahdapaAvailable });
 
-  // Kerberos login when loading the component
+  const oidcUnavailable = !oidcConfig && oidcConfigError;
+
+  // Kerberos (SPNEGO) auto-login when ahdapa is not deployed; with ahdapa,
+  // OidcAutoLogin handles automatic login. After an explicit logout
+  // (isKerberosDisabled), show the form: SPNEGO would log straight back in.
   React.useEffect(() => {
-    if (!username && !isKerberosDisabled) {
-      onKrbLogin().then((response) => {
-        if ("error" in response) {
-          const receivedError = response.error as MetaResponse;
-          const status = receivedError.response?.status;
-          const wwwAuthenticateHeader =
-            receivedError.response?.headers.get("www-authenticate");
-
-          if (
-            status === 200 &&
-            wwwAuthenticateHeader?.startsWith("Negotiate")
-          ) {
-            // Success on Kerberos login
-            onSuccessLogin();
-          } else {
-            // Set error without showing the modal
-            setErrorMessage("Authentication with Kerberos failed");
-          }
-        }
-      });
+    if (ahdapaAvailable || isKerberosDisabled || oidcError) {
+      return;
     }
+    onKrbLogin().then((response) => {
+      if ("error" in response) {
+        const receivedError = response.error as MetaResponse;
+        const status = receivedError.response?.status;
+        const wwwAuthenticateHeader =
+          receivedError.response?.headers.get("www-authenticate");
+
+        if (status === 200 && wwwAuthenticateHeader?.startsWith("Negotiate")) {
+          onSuccessLogin();
+        } else {
+          setErrorMessage("Authentication with Kerberos failed");
+        }
+      }
+    });
   }, []);
 
   // Handling API errors
   const [showErrorModal, setShowErrorModal] = React.useState(false);
-  const [errorMessage, setErrorMessage] = React.useState<string>("");
+  const [errorMessage, setErrorMessage] = React.useState<string>(
+    oidcError || ""
+  );
 
   // Modal to show any received error
   const errorModal = (errorMessage: string) => {
@@ -325,6 +340,24 @@ const LoginMainPage = () => {
 
   const socialMediaLoginContent = (
     <React.Fragment>
+      {ahdapaAvailable && (
+        <LoginMainFooterLinksItem>
+          <Button
+            variant="link"
+            data-cy="login-button-oidc"
+            aria-label="Login using Single Sign-On"
+            onClick={() => {
+              if (oidcConfig) {
+                initiateOidcLogin(oidcConfig);
+              } else {
+                refetchOidcConfig();
+              }
+            }}
+          >
+            <Content component="p">Login using Single Sign-On</Content>
+          </Button>
+        </LoginMainFooterLinksItem>
+      )}
       <LoginMainFooterLinksItem>
         <Button
           variant="link"
@@ -370,8 +403,10 @@ const LoginMainPage = () => {
 
   const loginForm = (
     <LoginForm
-      showHelperText={showHelperText}
-      helperText={errorMessage}
+      showHelperText={showHelperText || oidcUnavailable}
+      helperText={
+        errorMessage || (oidcUnavailable ? "OIDC login is not available" : "")
+      }
       helperTextIcon={<ExclamationCircleIcon />}
       usernameLabel="Username"
       usernameValue={username}
