@@ -153,7 +153,10 @@ const DeleteIdOverrideUsersModal = (props: PropsToDelete) => {
             dispatch(
               addAlert({
                 name: "remove-id-override-users-success",
-                title: "Override users removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Override users removed",
                 variant: "success",
               })
             );

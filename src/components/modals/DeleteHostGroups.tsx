@@ -155,7 +155,10 @@ const DeleteHostGroups = (props: PropsToDeleteGroups) => {
               dispatch(
                 addAlert({
                   name: "remove-hostgroups-success",
-                  title: "Host groups removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Host groups removed",
                   variant: "success",
                 })
               );

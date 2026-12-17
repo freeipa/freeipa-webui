@@ -159,7 +159,10 @@ const DeleteSudoRule = (props: PropsToDeleteRules) => {
               dispatch(
                 addAlert({
                   name: "remove-sudorules-success",
-                  title: "Sudo rules removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Sudo rules removed",
                   variant: "success",
                 })
               );

@@ -117,7 +117,10 @@ const DeleteMultipleRulesModal = (props: DeleteMultipleRulesModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-certrules-success",
-                title: "Certificate identity provider rules removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Certificate identity provider rules removed",
                 variant: "success",
               })
             );

@@ -151,7 +151,10 @@ const DeleteModal = (props: PropsToDelete) => {
             dispatch(
               addAlert({
                 name: "remove-pwpolicy-success",
-                title: "Password policies removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Password policies removed",
                 variant: "success",
               })
             );

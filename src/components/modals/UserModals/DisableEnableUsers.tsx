@@ -187,7 +187,10 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
                     dispatch(
                       addAlert({
                         name: "enable-user-success",
-                        title: "Users enabled",
+                        title:
+                          result.count === 1 && result.results[0].summary
+                            ? result.results[0].summary
+                            : "Users enabled",
                         variant: "success",
                       })
                     );
@@ -199,7 +202,10 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
                     dispatch(
                       addAlert({
                         name: "disable-user-success",
-                        title: "Users disabled",
+                        title:
+                          result.count === 1 && result.results[0].summary
+                            ? result.results[0].summary
+                            : "Users disabled",
                         variant: "success",
                       })
                     );
@@ -242,11 +248,10 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
             // Set alert: success
             dispatch(
               addAlert({
-                name: "enable-user-success",
+                name: action + "-user-success",
                 title:
-                  "Enabled user account '" +
-                  props.selectedUsersData.selectedUsers[0].uid +
-                  "'",
+                  response.data.result.summary ||
+                  (action === "enable" ? "User enabled" : "User disabled"),
                 variant: "success",
               })
             );
@@ -261,7 +266,7 @@ const DisableEnableUsers = (props: PropsToDisableEnableUsers) => {
             const errorMessage = response.data.error as ErrorResult;
             dispatch(
               addAlert({
-                name: "enable-user-error",
+                name: action + "-user-error",
                 title: errorMessage.message,
                 variant: "danger",
               })

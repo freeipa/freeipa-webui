@@ -122,7 +122,10 @@ const DeleteOtpTokensModal = (props: DeleteOtpTokensModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-otp-tokens-success",
-                  title: "OTP tokens removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "OTP tokens removed",
                   variant: "success",
                 })
               );

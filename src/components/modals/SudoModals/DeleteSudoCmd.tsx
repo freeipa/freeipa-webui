@@ -155,7 +155,10 @@ const DeleteSudoCmd = (props: PropsToDeleteRules) => {
               dispatch(
                 addAlert({
                   name: "remove-sudo-commands-success",
-                  title: "Sudo commands removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Sudo commands removed",
                   variant: "success",
                 })
               );

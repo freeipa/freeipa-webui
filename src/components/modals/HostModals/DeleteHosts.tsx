@@ -173,7 +173,10 @@ const DeleteHosts = (props: PropsToDeleteHosts) => {
             dispatch(
               addAlert({
                 name: "remove-hosts-success",
-                title: "Hosts removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "Hosts removed",
                 variant: "success",
               })
             );

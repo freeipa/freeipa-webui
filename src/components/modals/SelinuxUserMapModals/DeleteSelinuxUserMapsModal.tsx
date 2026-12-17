@@ -75,7 +75,10 @@ const DeleteSelinuxUserMapsModal = (props: DeleteSelinuxUserMapsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-selinux-user-maps-success",
-                  title: "SELinux user maps removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "SELinux user maps removed",
                   variant: "success",
                 })
               );

@@ -241,11 +241,12 @@ const DeleteUsers = (props: PropsToDeleteUsers) => {
             props.onRefresh();
 
             // Show alert: success
+            const summary = result.count === 1 ? result.results[0].summary : "";
             if (isDeleteChecked) {
               dispatch(
                 addAlert({
                   name: "remove-users-success",
-                  title: "Users removed",
+                  title: summary || "Users removed",
                   variant: "success",
                 })
               );
@@ -253,7 +254,7 @@ const DeleteUsers = (props: PropsToDeleteUsers) => {
               dispatch(
                 addAlert({
                   name: "preserve-users-success",
-                  title: "Users preserved",
+                  title: summary || "Users preserved",
                   variant: "success",
                 })
               );

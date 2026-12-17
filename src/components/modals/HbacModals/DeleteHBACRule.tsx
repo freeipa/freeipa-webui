@@ -155,7 +155,10 @@ const DeleteHBACRule = (props: PropsToDeleteRules) => {
               dispatch(
                 addAlert({
                   name: "remove-hbacrules-success",
-                  title: "HBAC rules removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "HBAC rules removed",
                   variant: "success",
                 })
               );

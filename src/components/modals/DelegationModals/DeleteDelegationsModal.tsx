@@ -140,7 +140,10 @@ const DeleteDelegationsModal = (props: DeleteDelegationsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-delegations-success",
-                  title: "Delegations removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Delegations removed",
                   variant: "success",
                 })
               );

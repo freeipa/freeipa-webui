@@ -155,7 +155,10 @@ const DeleteIDViewsModal = (props: PropsToDeleteViews) => {
               dispatch(
                 addAlert({
                   name: "remove-id-views-success",
-                  title: "ID views removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "ID views removed",
                   variant: "success",
                 })
               );

@@ -49,7 +49,12 @@ const EnableDisableDnsZonesModal = (props: EnableDisableDnsZonesModalProps) => {
           dispatch(
             addAlert({
               name: "success",
-              title: "DNS zone status changed",
+              title:
+                data.result.count === 1 && data.result.results[0].summary
+                  ? data.result.results[0].summary
+                  : props.operation === "enable"
+                    ? "DNS zones enabled"
+                    : "DNS zones disabled",
               variant: "success",
             })
           );

@@ -155,7 +155,10 @@ const DeleteSudoCmdGroups = (props: PropsToDeleteRules) => {
               dispatch(
                 addAlert({
                   name: "remove-sudo-command-groups-success",
-                  title: "Sudo command groups removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Sudo command groups removed",
                   variant: "success",
                 })
               );

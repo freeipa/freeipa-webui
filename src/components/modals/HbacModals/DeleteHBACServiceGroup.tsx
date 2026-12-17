@@ -158,7 +158,10 @@ const DeleteHBACServiceGroup = (props: PropsToDeleteServices) => {
               dispatch(
                 addAlert({
                   name: "remove-hbacservicegroups-success",
-                  title: "HBAC service groups removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "HBAC service groups removed",
                   variant: "success",
                 })
               );

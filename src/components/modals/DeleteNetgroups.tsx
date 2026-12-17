@@ -155,7 +155,10 @@ const DeleteNetgroups = (props: PropsToDeleteGroups) => {
               dispatch(
                 addAlert({
                   name: "remove-netgroups-success",
-                  title: "Netgroups removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "Netgroups removed",
                   variant: "success",
                 })
               );

@@ -149,7 +149,10 @@ const DeleteSystemAccountsModal = (props: DeleteSystemAccountsModalProps) => {
           dispatch(
             addAlert({
               name: "remove-sysaccounts-success",
-              title: "System accounts removed",
+              title:
+                results.length === 1 && results[0].summary
+                  ? (results[0].summary as string)
+                  : "System accounts removed",
               variant: "success",
             })
           );

@@ -144,7 +144,10 @@ const DeleteDnsRecordsModal = (props: DeleteDnsRecordsModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-dnsrecords-success",
-                title: "DNS records removed",
+                title:
+                  payload.dataToDelete.length === 1 && data.result.summary
+                    ? data.result.summary
+                    : "DNS records removed",
                 variant: "success",
               })
             );
@@ -198,7 +201,10 @@ const DeleteDnsRecordsModal = (props: DeleteDnsRecordsModalProps) => {
               dispatch(
                 addAlert({
                   name: "remove-dnsrecords-success",
-                  title: "DNS records removed",
+                  title:
+                    result.count === 1 && result.results[0].summary
+                      ? result.results[0].summary
+                      : "DNS records removed",
                   variant: "success",
                 })
               );

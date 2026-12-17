@@ -122,7 +122,10 @@ const DeleteDnsZonesModal = (props: DeleteDnsZonesModalProps) => {
             dispatch(
               addAlert({
                 name: "remove-dnszones-success",
-                title: "DNS zones removed",
+                title:
+                  result.count === 1 && result.results[0].summary
+                    ? result.results[0].summary
+                    : "DNS zones removed",
                 variant: "success",
               })
             );
