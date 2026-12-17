@@ -73,6 +73,7 @@ const TrustsGlobalConfigGroupRef = "trusts-config";
 const TopologyGroupRef = "topology-graph";
 const TopologySuffixesGroupRef = "topology-suffixes";
 const IpaServersGroupRef = "ipa-servers";
+const ServerRolesGroupRef = "server-roles";
 // - Role-based access control
 const RbacGroupRef = "rbac";
 const PrivilegesGroupRef = "privileges";
@@ -545,6 +546,13 @@ export const getNavigationRoutes = (
               group: IpaServersGroupRef,
               title: `${BASE_TITLE} - IPA servers`,
               path: "ipa-servers",
+              items: [],
+            },
+            {
+              label: "Server roles",
+              group: ServerRolesGroupRef,
+              title: `${BASE_TITLE} - Server roles`,
+              path: "server-roles",
               items: [],
             },
           ],

@@ -1352,3 +1352,9 @@ export interface IpaServer {
   enabled_role_servrole: string[];
   dn: string;
 }
+
+export interface ServerRole {
+  server_server: string;
+  role_servrole: string;
+  status: string;
+}
