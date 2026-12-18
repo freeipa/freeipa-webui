@@ -4,7 +4,9 @@ import { convertApiObj } from "./ipaObjectUtils";
 const simpleValues = new Set(["server_server", "role_servrole", "status"]);
 const dateValues = new Set([]);
 
-function apiToServerRole(apiRecord: Record<string, unknown>): ServerRole {
+export function apiToServerRole(
+  apiRecord: Record<string, unknown>
+): ServerRole {
   const converted = convertApiObj(
     apiRecord,
     simpleValues,

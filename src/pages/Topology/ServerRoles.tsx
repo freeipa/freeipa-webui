@@ -177,7 +177,7 @@ const ServerRoles = () => {
                     hasCheckboxes={false}
                     pathname="server-roles"
                     showTableRows={!isFetching}
-                    showLink={false}
+                    showLink={true}
                   />
                 )}
               </InnerScrollContainer>

@@ -59,6 +59,7 @@ interface IpaServersFullDataPayload {
 interface ServerRolesPayload {
   apiVersion?: string;
   sizelimit: number;
+  role?: string; // Only rows for this role (`role_servrole` option)
 }
 
 const extendedApi = api.injectEndpoints({
@@ -278,12 +279,16 @@ const extendedApi = api.injectEndpoints({
      * so the page also filters client-side.
      */
     getServerRoles: build.query<FindRPCResponse, ServerRolesPayload>({
-      query: ({ apiVersion, sizelimit }) =>
+      query: ({ apiVersion, sizelimit, role }) =>
         getCommandNoVersion({
           method: "server_role_find",
           params: [
             [],
-            { sizelimit, version: apiVersion || API_VERSION_BACKUP },
+            {
+              sizelimit,
+              version: apiVersion || API_VERSION_BACKUP,
+              ...(role !== undefined && { role_servrole: role }),
+            },
           ],
         }),
     }),
