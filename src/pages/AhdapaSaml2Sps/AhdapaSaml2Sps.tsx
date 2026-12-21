@@ -57,7 +57,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaSaml2Sps = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-saml2-sps" });
+  useUpdateRoute({ pathname: "oauth2-saml2-sps" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 
@@ -355,7 +355,7 @@ const AhdapaSaml2Sps = () => {
                             />
                             <Td dataLabel={columnNames[0]}>
                               <Link
-                                to={`/ahdapa-saml2-sps/${encodeURIComponent(sp.entity_id)}`}
+                                to={`/oauth2-saml2-sps/${encodeURIComponent(sp.entity_id)}`}
                               >
                                 {sp.entity_id}
                               </Link>

@@ -56,7 +56,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaHbac = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-hbac" });
+  useUpdateRoute({ pathname: "oauth2-hbac" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 
@@ -352,7 +352,7 @@ const AhdapaHbac = () => {
                             />
                             <Td dataLabel={columnNames[0]}>
                               <Link
-                                to={`/ahdapa-hbac/${encodeURIComponent(rule.id)}`}
+                                to={`/oauth2-hbac/${encodeURIComponent(rule.id)}`}
                               >
                                 {rule.name}
                               </Link>

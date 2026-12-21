@@ -38,7 +38,7 @@ const AhdapaIpaIdpsTabs = ({ section }: { section?: string }) => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const pathname = "ahdapa-ipa-idps";
+  const pathname = "oauth2-ipa-idps";
 
   useUpdateRoute({ pathname });
 
@@ -315,7 +315,7 @@ const AhdapaIpaIdpsTabs = ({ section }: { section?: string }) => {
                 {/* Ahdapa override fields (editable) */}
                 <TitleLayout
                   id="idp-overrides"
-                  text="Ahdapa Overrides"
+                  text="OAuth2 Overrides"
                   headingLevel="h2"
                   className="pf-v6-u-mt-lg pf-v6-u-mb-md"
                 />

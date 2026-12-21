@@ -48,7 +48,7 @@ const AhdapaSaml2SpsTabs = ({ section }: { section?: string }) => {
   const decodedEntityId = entityId ? decodeURIComponent(entityId) : "";
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const pathname = "ahdapa-saml2-sps";
+  const pathname = "oauth2-saml2-sps";
 
   useUpdateRoute({ pathname });
 

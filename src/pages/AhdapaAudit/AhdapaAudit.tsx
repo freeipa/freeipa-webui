@@ -36,7 +36,7 @@ import TitleLayout from "src/components/layouts/TitleLayout";
 import DataSpinner from "src/components/layouts/DataSpinner";
 
 const AhdapaAudit = () => {
-  useUpdateRoute({ pathname: "ahdapa-audit" });
+  useUpdateRoute({ pathname: "oauth2-audit" });
 
   const { page, perPage } = useListPageSearchParams();
 

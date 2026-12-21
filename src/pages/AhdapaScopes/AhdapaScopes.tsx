@@ -43,7 +43,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaScopes = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-scopes" });
+  useUpdateRoute({ pathname: "oauth2-scopes" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 

@@ -46,7 +46,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaKeys = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-keys" });
+  useUpdateRoute({ pathname: "oauth2-keys" });
 
   const { page, perPage } = useListPageSearchParams();
 

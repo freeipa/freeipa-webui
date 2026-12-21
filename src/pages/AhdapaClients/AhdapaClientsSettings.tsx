@@ -54,7 +54,7 @@ const AUTH_METHODS: AhdapaAuthMethod[] = [
 
 const AhdapaClientsSettings = (props: PropsToSettings) => {
   const dispatch = useAppDispatch();
-  useUpdateRoute({ pathname: "ahdapa-clients" });
+  useUpdateRoute({ pathname: "oauth2-clients" });
 
   const [isSaving, setIsSaving] = React.useState(false);
   const [updateClient] = useUpdateAhdapaClientMutation();

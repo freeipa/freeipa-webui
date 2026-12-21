@@ -50,7 +50,7 @@ const AhdapaSaml2IdpsTabs = ({ section }: { section?: string }) => {
   const decodedLocalId = localId ? decodeURIComponent(localId) : "";
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const pathname = "ahdapa-saml2-idps";
+  const pathname = "oauth2-saml2-idps";
 
   useUpdateRoute({ pathname });
 

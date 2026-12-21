@@ -73,7 +73,7 @@ const AhdapaHbacTabs = ({ section }: { section?: string }) => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const pathname = "ahdapa-hbac";
+  const pathname = "oauth2-hbac";
 
   useUpdateRoute({ pathname });
 

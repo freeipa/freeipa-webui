@@ -708,7 +708,7 @@ export const AppRoutes = (): React.ReactElement => {
             {/* Ahdapa (OAuth2 / IdP) routes */}
             {ahdapaIsAvailable && (
               <>
-                <Route path="ahdapa-clients">
+                <Route path="oauth2-clients">
                   <Route path="" element={<AhdapaClients />} />
                   <Route path=":client_id">
                     <Route
@@ -717,10 +717,10 @@ export const AppRoutes = (): React.ReactElement => {
                     />
                   </Route>
                 </Route>
-                <Route path="ahdapa-scopes">
+                <Route path="oauth2-scopes">
                   <Route path="" element={<AhdapaScopes />} />
                 </Route>
-                <Route path="ahdapa-hbac">
+                <Route path="oauth2-hbac">
                   <Route path="" element={<AhdapaHbac />} />
                   <Route path=":id">
                     <Route
@@ -729,7 +729,7 @@ export const AppRoutes = (): React.ReactElement => {
                     />
                   </Route>
                 </Route>
-                <Route path="ahdapa-spiffe">
+                <Route path="oauth2-spiffe">
                   <Route path="" element={<AhdapaSpiffe />} />
                   <Route path=":id">
                     <Route
@@ -738,10 +738,10 @@ export const AppRoutes = (): React.ReactElement => {
                     />
                   </Route>
                 </Route>
-                <Route path="ahdapa-federated-accounts">
+                <Route path="oauth2-federated-accounts">
                   <Route path="" element={<AhdapaFederatedAccounts />} />
                 </Route>
-                <Route path="ahdapa-federation-policies">
+                <Route path="oauth2-federation-policies">
                   <Route path="" element={<AhdapaFederationPolicies />} />
                   <Route path=":key">
                     <Route
@@ -752,7 +752,7 @@ export const AppRoutes = (): React.ReactElement => {
                     />
                   </Route>
                 </Route>
-                <Route path="ahdapa-ipa-idps">
+                <Route path="oauth2-ipa-idps">
                   <Route path="" element={<AhdapaIpaIdps />} />
                   <Route path=":id">
                     <Route
@@ -761,7 +761,7 @@ export const AppRoutes = (): React.ReactElement => {
                     />
                   </Route>
                 </Route>
-                <Route path="ahdapa-saml2-sps">
+                <Route path="oauth2-saml2-sps">
                   <Route path="" element={<AhdapaSaml2Sps />} />
                   <Route path=":entityId">
                     <Route
@@ -770,7 +770,7 @@ export const AppRoutes = (): React.ReactElement => {
                     />
                   </Route>
                 </Route>
-                <Route path="ahdapa-saml2-idps">
+                <Route path="oauth2-saml2-idps">
                   <Route path="" element={<AhdapaSaml2Idps />} />
                   <Route path=":localId">
                     <Route
@@ -779,13 +779,13 @@ export const AppRoutes = (): React.ReactElement => {
                     />
                   </Route>
                 </Route>
-                <Route path="ahdapa-keys">
+                <Route path="oauth2-keys">
                   <Route path="" element={<AhdapaKeys />} />
                 </Route>
-                <Route path="ahdapa-nodes">
+                <Route path="oauth2-nodes">
                   <Route path="" element={<AhdapaNodes />} />
                 </Route>
-                <Route path="ahdapa-audit">
+                <Route path="oauth2-audit">
                   <Route path="" element={<AhdapaAudit />} />
                 </Route>
               </>

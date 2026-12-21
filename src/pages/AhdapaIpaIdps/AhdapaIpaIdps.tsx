@@ -37,7 +37,7 @@ import TitleLayout from "src/components/layouts/TitleLayout";
 import DataSpinner from "src/components/layouts/DataSpinner";
 
 const AhdapaIpaIdps = () => {
-  useUpdateRoute({ pathname: "ahdapa-ipa-idps" });
+  useUpdateRoute({ pathname: "oauth2-ipa-idps" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 
@@ -171,7 +171,7 @@ const AhdapaIpaIdps = () => {
                           <Tr key={idp.id}>
                             <Td dataLabel={columnNames[0]}>
                               <Link
-                                to={`/ahdapa-ipa-idps/${encodeURIComponent(idp.id)}`}
+                                to={`/oauth2-ipa-idps/${encodeURIComponent(idp.id)}`}
                               >
                                 {idp.id}
                               </Link>

@@ -58,7 +58,7 @@ const formatDate = (epoch: number): string => {
 const AhdapaFederatedAccounts = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-federated-accounts" });
+  useUpdateRoute({ pathname: "oauth2-federated-accounts" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 

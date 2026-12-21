@@ -45,7 +45,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaClients = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-clients" });
+  useUpdateRoute({ pathname: "oauth2-clients" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 
@@ -281,7 +281,7 @@ const AhdapaClients = () => {
                             />
                             <Td dataLabel={columnNames[0]}>
                               <Link
-                                to={`/ahdapa-clients/${encodeURIComponent(client.client_id)}`}
+                                to={`/oauth2-clients/${encodeURIComponent(client.client_id)}`}
                               >
                                 {client.client_id}
                               </Link>

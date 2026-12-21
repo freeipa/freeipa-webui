@@ -64,7 +64,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaSpiffe = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-spiffe" });
+  useUpdateRoute({ pathname: "oauth2-spiffe" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 
@@ -395,7 +395,7 @@ const AhdapaSpiffe = () => {
                             />
                             <Td dataLabel={columnNames[0]}>
                               <Link
-                                to={`/ahdapa-spiffe/${encodeURIComponent(entry.id)}`}
+                                to={`/oauth2-spiffe/${encodeURIComponent(entry.id)}`}
                               >
                                 {entry.id}
                               </Link>

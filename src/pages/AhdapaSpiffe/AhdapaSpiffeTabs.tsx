@@ -42,7 +42,7 @@ const AhdapaSpiffeTabs = ({ section }: { section?: string }) => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const pathname = "ahdapa-spiffe";
+  const pathname = "oauth2-spiffe";
 
   useUpdateRoute({ pathname });
 

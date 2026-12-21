@@ -55,7 +55,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaFederationPolicies = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-federation-policies" });
+  useUpdateRoute({ pathname: "oauth2-federation-policies" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 
@@ -365,7 +365,7 @@ const AhdapaFederationPolicies = () => {
                             />
                             <Td dataLabel={columnNames[0]}>
                               <Link
-                                to={`/ahdapa-federation-policies/${encodeURIComponent(policy.key)}`}
+                                to={`/oauth2-federation-policies/${encodeURIComponent(policy.key)}`}
                               >
                                 {policy.key}
                               </Link>

@@ -47,7 +47,7 @@ import TitleLayout from "src/components/layouts/TitleLayout";
 import DataSpinner from "src/components/layouts/DataSpinner";
 
 const AhdapaNodes = () => {
-  useUpdateRoute({ pathname: "ahdapa-nodes" });
+  useUpdateRoute({ pathname: "oauth2-nodes" });
 
   const { page, perPage } = useListPageSearchParams();
 

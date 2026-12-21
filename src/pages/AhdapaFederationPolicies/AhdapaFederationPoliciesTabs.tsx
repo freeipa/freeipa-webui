@@ -40,7 +40,7 @@ const AhdapaFederationPoliciesTabs = ({ section }: { section?: string }) => {
   const { key } = useParams<{ key: string }>();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const pathname = "ahdapa-federation-policies";
+  const pathname = "oauth2-federation-policies";
 
   useUpdateRoute({ pathname });
 

@@ -19,7 +19,7 @@ import { useGetAhdapaClientQuery } from "src/services/rpcAhdapaClients";
 const AhdapaClientsTabs = ({ section }: { section?: string }) => {
   const { client_id } = useParams<{ client_id: string }>();
   const navigate = useNavigate();
-  const pathname = "ahdapa-clients";
+  const pathname = "oauth2-clients";
 
   useUpdateRoute({ pathname });
 

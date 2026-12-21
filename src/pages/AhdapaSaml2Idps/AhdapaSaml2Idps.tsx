@@ -56,7 +56,7 @@ import DataSpinner from "src/components/layouts/DataSpinner";
 const AhdapaSaml2Idps = () => {
   const dispatch = useAppDispatch();
 
-  useUpdateRoute({ pathname: "ahdapa-saml2-idps" });
+  useUpdateRoute({ pathname: "oauth2-saml2-idps" });
 
   const { page, perPage, searchValue } = useListPageSearchParams();
 
@@ -362,7 +362,7 @@ const AhdapaSaml2Idps = () => {
                             <Td dataLabel={columnNames[0]}>{idp.entity_id}</Td>
                             <Td dataLabel={columnNames[1]}>
                               <Link
-                                to={`/ahdapa-saml2-idps/${encodeURIComponent(idp.local_id)}`}
+                                to={`/oauth2-saml2-idps/${encodeURIComponent(idp.local_id)}`}
                               >
                                 {idp.local_id}
                               </Link>
