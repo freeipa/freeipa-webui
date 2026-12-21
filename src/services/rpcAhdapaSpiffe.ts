@@ -33,12 +33,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     // ── Entries ──
     listAhdapaSpiffeEntries: build.query<AhdapaSpiffeEntry[], void>({
-      query: () => ({ url: "/api/admin/spiffe/entries" }),
+      query: () => ({ url: "/idp/api/admin/spiffe/entries" }),
     }),
 
     getAhdapaSpiffeEntry: build.query<AhdapaSpiffeEntry, string>({
       query: (id) => ({
-        url: `/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
       }),
     }),
 
@@ -47,7 +47,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       AhdapaSpiffeEntryRequest
     >({
       query: (body) => ({
-        url: "/api/admin/spiffe/entries",
+        url: "/idp/api/admin/spiffe/entries",
         method: "POST",
         body,
       }),
@@ -58,7 +58,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { id: string; body: AhdapaSpiffeEntryRequest }
     >({
       query: ({ id, body }) => ({
-        url: `/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
         method: "PUT",
         body,
       }),
@@ -66,14 +66,14 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaSpiffeEntry: build.mutation<void, string>({
       query: (id) => ({
-        url: `/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/spiffe/entries/${encodeURIComponent(id)}`,
         method: "DELETE",
       }),
     }),
 
     // ── Status ──
     getAhdapaSpiffeStatus: build.query<AhdapaSpiffeStatus, void>({
-      query: () => ({ url: "/api/admin/spiffe/status" }),
+      query: () => ({ url: "/idp/api/admin/spiffe/status" }),
     }),
 
     // ── Federation Relationships ──
@@ -81,7 +81,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       AhdapaSpiffeFederationRelationship[],
       void
     >({
-      query: () => ({ url: "/api/admin/spiffe/federation" }),
+      query: () => ({ url: "/idp/api/admin/spiffe/federation" }),
     }),
 
     createAhdapaSpiffeFederation: build.mutation<
@@ -89,7 +89,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       AhdapaSpiffeFederationRequest
     >({
       query: (body) => ({
-        url: "/api/admin/spiffe/federation",
+        url: "/idp/api/admin/spiffe/federation",
         method: "POST",
         body,
       }),
@@ -97,7 +97,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaSpiffeFederation: build.mutation<void, string>({
       query: (trustDomain) => ({
-        url: `/api/admin/spiffe/federation/${encodeURIComponent(trustDomain)}`,
+        url: `/idp/api/admin/spiffe/federation/${encodeURIComponent(trustDomain)}`,
         method: "DELETE",
       }),
     }),
@@ -105,25 +105,25 @@ const extendedApi = ahdapaApi.injectEndpoints({
     // ── Lookups ──
     lookupAhdapaSpiffeUsers: build.query<SpiffeLookupUser[], string>({
       query: (q) => ({
-        url: `/api/admin/spiffe/lookup/users?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/spiffe/lookup/users?q=${encodeURIComponent(q)}`,
       }),
     }),
 
     lookupAhdapaSpiffeGroups: build.query<SpiffeLookupGroup[], string>({
       query: (q) => ({
-        url: `/api/admin/spiffe/lookup/groups?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/spiffe/lookup/groups?q=${encodeURIComponent(q)}`,
       }),
     }),
 
     lookupAhdapaSpiffeHostgroups: build.query<AhdapaLookupEntry[], string>({
       query: (q) => ({
-        url: `/api/admin/spiffe/lookup/hostgroups?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/spiffe/lookup/hostgroups?q=${encodeURIComponent(q)}`,
       }),
     }),
 
     lookupAhdapaSpiffeHostnames: build.query<AhdapaLookupEntry[], string>({
       query: (q) => ({
-        url: `/api/admin/spiffe/lookup/hostnames?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/spiffe/lookup/hostnames?q=${encodeURIComponent(q)}`,
       }),
     }),
   }),

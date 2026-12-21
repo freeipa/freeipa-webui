@@ -20,7 +20,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     // ── Federated Accounts ──
     listAhdapaFederatedAccounts: build.query<AhdapaFederatedAccount[], void>({
-      query: () => ({ url: "/api/admin/federated-accounts" }),
+      query: () => ({ url: "/idp/api/admin/federated-accounts" }),
     }),
 
     createAhdapaFederatedAccount: build.mutation<
@@ -28,7 +28,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       AhdapaCreateFederatedAccountRequest
     >({
       query: (body) => ({
-        url: "/api/admin/federated-accounts",
+        url: "/idp/api/admin/federated-accounts",
         method: "POST",
         body,
       }),
@@ -36,19 +36,19 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaFederatedAccount: build.mutation<void, number>({
       query: (id) => ({
-        url: `/api/admin/federated-accounts/${id}`,
+        url: `/idp/api/admin/federated-accounts/${id}`,
         method: "DELETE",
       }),
     }),
 
     // ── Federation Policies ──
     listAhdapaFederationPolicies: build.query<AhdapaFederationPolicy[], void>({
-      query: () => ({ url: "/api/admin/federation-policies" }),
+      query: () => ({ url: "/idp/api/admin/federation-policies" }),
     }),
 
     getAhdapaFederationPolicy: build.query<AhdapaFederationPolicy, string>({
       query: (key) => ({
-        url: `/api/admin/federation-policies/${encodeURIComponent(key)}`,
+        url: `/idp/api/admin/federation-policies/${encodeURIComponent(key)}`,
       }),
     }),
 
@@ -57,7 +57,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       AhdapaCreateFederationPolicyRequest
     >({
       query: (body) => ({
-        url: "/api/admin/federation-policies",
+        url: "/idp/api/admin/federation-policies",
         method: "POST",
         body,
       }),
@@ -68,7 +68,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { key: string; body: AhdapaCreateFederationPolicyRequest }
     >({
       query: ({ key, body }) => ({
-        url: `/api/admin/federation-policies/${encodeURIComponent(key)}`,
+        url: `/idp/api/admin/federation-policies/${encodeURIComponent(key)}`,
         method: "PUT",
         body,
       }),
@@ -76,19 +76,19 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaFederationPolicy: build.mutation<void, string>({
       query: (key) => ({
-        url: `/api/admin/federation-policies/${encodeURIComponent(key)}`,
+        url: `/idp/api/admin/federation-policies/${encodeURIComponent(key)}`,
         method: "DELETE",
       }),
     }),
 
     // ── IPA Upstream IdPs ──
     listAhdapaIpaIdps: build.query<AhdapaIpaIdp[], void>({
-      query: () => ({ url: "/api/admin/federation/ipa-idps" }),
+      query: () => ({ url: "/idp/api/admin/federation/ipa-idps" }),
     }),
 
     getAhdapaIpaIdp: build.query<AhdapaIpaIdp, string>({
       query: (id) => ({
-        url: `/api/admin/federation/ipa-idps/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/federation/ipa-idps/${encodeURIComponent(id)}`,
       }),
     }),
 
@@ -97,7 +97,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { id: string; body: AhdapaIpaIdpOverrideRequest }
     >({
       query: ({ id, body }) => ({
-        url: `/api/admin/federation/ipa-idps/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/federation/ipa-idps/${encodeURIComponent(id)}`,
         method: "PUT",
         body,
       }),

@@ -20,12 +20,12 @@ import {
 const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     listAhdapaHBACRules: build.query<AhdapaHBACRuleInfo[], void>({
-      query: () => ({ url: "/api/admin/hbac" }),
+      query: () => ({ url: "/idp/api/admin/hbac" }),
     }),
 
     getAhdapaHBACRule: build.query<AhdapaHBACRuleDetail, string>({
       query: (id) => ({
-        url: `/api/admin/hbac/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/hbac/${encodeURIComponent(id)}`,
       }),
     }),
 
@@ -34,7 +34,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { name: string; description: string }
     >({
       query: (body) => ({
-        url: "/api/admin/hbac",
+        url: "/idp/api/admin/hbac",
         method: "POST",
         body,
       }),
@@ -45,7 +45,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { id: string; body: AhdapaHBACPatchRequest }
     >({
       query: ({ id, body }) => ({
-        url: `/api/admin/hbac/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/hbac/${encodeURIComponent(id)}`,
         method: "PUT",
         body,
       }),
@@ -53,7 +53,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaHBACRule: build.mutation<void, string>({
       query: (id) => ({
-        url: `/api/admin/hbac/${encodeURIComponent(id)}`,
+        url: `/idp/api/admin/hbac/${encodeURIComponent(id)}`,
         method: "DELETE",
       }),
     }),
@@ -61,31 +61,31 @@ const extendedApi = ahdapaApi.injectEndpoints({
     // Lookup endpoints for HBAC rule membership editing
     lookupAhdapaHBACUsers: build.query<AhdapaLookupEntry[], string>({
       query: (q) => ({
-        url: `/api/admin/hbac/lookup/users?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/hbac/lookup/users?q=${encodeURIComponent(q)}`,
       }),
     }),
 
     lookupAhdapaHBACGroups: build.query<AhdapaLookupEntry[], string>({
       query: (q) => ({
-        url: `/api/admin/hbac/lookup/groups?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/hbac/lookup/groups?q=${encodeURIComponent(q)}`,
       }),
     }),
 
     lookupAhdapaHBACHosts: build.query<AhdapaLookupEntry[], string>({
       query: (q) => ({
-        url: `/api/admin/hbac/lookup/hosts?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/hbac/lookup/hosts?q=${encodeURIComponent(q)}`,
       }),
     }),
 
     lookupAhdapaHBACServices: build.query<AhdapaLookupEntry[], string>({
       query: (q) => ({
-        url: `/api/admin/hbac/lookup/services?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/hbac/lookup/services?q=${encodeURIComponent(q)}`,
       }),
     }),
 
     lookupAhdapaHBACClients: build.query<AhdapaLookupEntry[], string>({
       query: (q) => ({
-        url: `/api/admin/hbac/lookup/clients?q=${encodeURIComponent(q)}`,
+        url: `/idp/api/admin/hbac/lookup/clients?q=${encodeURIComponent(q)}`,
       }),
     }),
   }),

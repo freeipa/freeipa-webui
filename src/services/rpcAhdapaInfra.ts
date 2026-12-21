@@ -24,12 +24,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     // ── Signing Keys ──
     listAhdapaKeys: build.query<AhdapaSigningKey[], void>({
-      query: () => ({ url: "/api/admin/keys" }),
+      query: () => ({ url: "/idp/api/admin/keys" }),
     }),
 
     rotateAhdapaKey: build.mutation<AhdapaSigningKey, void>({
       query: () => ({
-        url: "/api/admin/keys/rotate",
+        url: "/idp/api/admin/keys/rotate",
         method: "POST",
         body: {},
       }),
@@ -37,18 +37,18 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     // ── Cluster Nodes ──
     listAhdapaNodes: build.query<AhdapaNode[], void>({
-      query: () => ({ url: "/api/admin/nodes" }),
+      query: () => ({ url: "/idp/api/admin/nodes" }),
     }),
 
     getAhdapaNodeStats: build.query<AhdapaNodeStats | null, void>({
-      query: () => ({ url: "/api/gossip/stats" }),
+      query: () => ({ url: "/idp/api/gossip/stats" }),
       transformErrorResponse: () => null,
     }),
 
     // ── Audit ──
     listAhdapaAuditEvents: build.query<AhdapaAuditEvent[], number | void>({
       query: (offset) => ({
-        url: `/api/admin/audit${offset ? `?offset=${offset}` : ""}`,
+        url: `/idp/api/admin/audit${offset ? `?offset=${offset}` : ""}`,
       }),
       transformResponse: (
         response:
@@ -62,12 +62,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     // ── Refresh Families ──
     listAhdapaRefreshFamilies: build.query<AhdapaRefreshFamily[], void>({
-      query: () => ({ url: "/api/admin/refresh-families" }),
+      query: () => ({ url: "/idp/api/admin/refresh-families" }),
     }),
 
     revokeAhdapaRefreshFamily: build.mutation<void, string>({
       query: (familyId) => ({
-        url: `/api/admin/refresh-families/${encodeURIComponent(familyId)}`,
+        url: `/idp/api/admin/refresh-families/${encodeURIComponent(familyId)}`,
         method: "DELETE",
       }),
     }),

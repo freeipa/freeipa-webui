@@ -17,19 +17,19 @@ import {
 const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     listAhdapaClients: build.query<AhdapaClient[], void>({
-      query: () => ({ url: "/api/admin/clients" }),
+      query: () => ({ url: "/idp/api/admin/clients" }),
     }),
 
     getAhdapaClient: build.query<AhdapaClient, string>({
       query: (clientId) => ({
-        url: `/api/admin/clients/${encodeURIComponent(clientId)}`,
+        url: `/idp/api/admin/clients/${encodeURIComponent(clientId)}`,
       }),
     }),
 
     createAhdapaClient: build.mutation<AhdapaClient, AhdapaCreateClientRequest>(
       {
         query: (body) => ({
-          url: "/api/admin/clients",
+          url: "/idp/api/admin/clients",
           method: "POST",
           body,
         }),
@@ -41,7 +41,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { clientId: string; body: AhdapaCreateClientRequest }
     >({
       query: ({ clientId, body }) => ({
-        url: `/api/admin/clients/${encodeURIComponent(clientId)}`,
+        url: `/idp/api/admin/clients/${encodeURIComponent(clientId)}`,
         method: "PUT",
         body,
       }),
@@ -49,7 +49,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaClient: build.mutation<void, string>({
       query: (clientId) => ({
-        url: `/api/admin/clients/${encodeURIComponent(clientId)}`,
+        url: `/idp/api/admin/clients/${encodeURIComponent(clientId)}`,
         method: "DELETE",
       }),
     }),
@@ -58,7 +58,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       async queryFn(clientIds, _queryApi, _extraOptions, fetchWithBQ) {
         for (const id of clientIds) {
           const result = await fetchWithBQ({
-            url: `/api/admin/clients/${encodeURIComponent(id)}`,
+            url: `/idp/api/admin/clients/${encodeURIComponent(id)}`,
             method: "DELETE",
           });
           if (result.error) {

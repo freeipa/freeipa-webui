@@ -17,12 +17,12 @@ const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     // ── SAML2 Service Providers ──
     listAhdapaSaml2Sps: build.query<AhdapaSaml2Sp[], void>({
-      query: () => ({ url: "/api/admin/saml2/sp" }),
+      query: () => ({ url: "/idp/api/admin/saml2/sp" }),
     }),
 
     getAhdapaSaml2Sp: build.query<AhdapaSaml2Sp, string>({
       query: (entityId) => ({
-        url: `/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
+        url: `/idp/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
       }),
     }),
 
@@ -31,7 +31,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       AhdapaCreateSaml2SpRequest
     >({
       query: (body) => ({
-        url: "/api/admin/saml2/sp",
+        url: "/idp/api/admin/saml2/sp",
         method: "POST",
         body,
       }),
@@ -42,7 +42,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { entityId: string; body: Partial<AhdapaCreateSaml2SpRequest> }
     >({
       query: ({ entityId, body }) => ({
-        url: `/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
+        url: `/idp/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
         method: "PUT",
         body,
       }),
@@ -50,19 +50,19 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaSaml2Sp: build.mutation<void, string>({
       query: (entityId) => ({
-        url: `/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
+        url: `/idp/api/admin/saml2/sp/${encodeURIComponent(entityId)}`,
         method: "DELETE",
       }),
     }),
 
     // ── SAML2 Upstream IdPs ──
     listAhdapaSaml2Idps: build.query<AhdapaSaml2Idp[], void>({
-      query: () => ({ url: "/api/admin/saml2/idp" }),
+      query: () => ({ url: "/idp/api/admin/saml2/idp" }),
     }),
 
     getAhdapaSaml2Idp: build.query<AhdapaSaml2Idp, string>({
       query: (localId) => ({
-        url: `/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
+        url: `/idp/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
       }),
     }),
 
@@ -71,7 +71,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       AhdapaCreateSaml2IdpRequest
     >({
       query: (body) => ({
-        url: "/api/admin/saml2/idp",
+        url: "/idp/api/admin/saml2/idp",
         method: "POST",
         body,
       }),
@@ -82,7 +82,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { localId: string; body: Partial<AhdapaCreateSaml2IdpRequest> }
     >({
       query: ({ localId, body }) => ({
-        url: `/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
+        url: `/idp/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
         method: "PUT",
         body,
       }),
@@ -90,7 +90,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaSaml2Idp: build.mutation<void, string>({
       query: (localId) => ({
-        url: `/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
+        url: `/idp/api/admin/saml2/idp/${encodeURIComponent(localId)}`,
         method: "DELETE",
       }),
     }),

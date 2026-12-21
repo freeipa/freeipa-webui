@@ -12,7 +12,7 @@ import { AhdapaScopeDefinition } from "src/utils/datatypes/ahdapaDataTypes";
 const extendedApi = ahdapaApi.injectEndpoints({
   endpoints: (build) => ({
     listAhdapaScopes: build.query<AhdapaScopeDefinition[], void>({
-      query: () => ({ url: "/api/admin/scopes" }),
+      query: () => ({ url: "/idp/api/admin/scopes" }),
     }),
 
     updateAhdapaScope: build.mutation<
@@ -20,7 +20,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
       { name: string; description: string; claims: string[] }
     >({
       query: ({ name, ...body }) => ({
-        url: `/api/admin/scopes/${encodeURIComponent(name)}`,
+        url: `/idp/api/admin/scopes/${encodeURIComponent(name)}`,
         method: "PUT",
         body,
       }),
@@ -28,7 +28,7 @@ const extendedApi = ahdapaApi.injectEndpoints({
 
     deleteAhdapaScope: build.mutation<void, string>({
       query: (name) => ({
-        url: `/api/admin/scopes/${encodeURIComponent(name)}`,
+        url: `/idp/api/admin/scopes/${encodeURIComponent(name)}`,
         method: "DELETE",
       }),
     }),
