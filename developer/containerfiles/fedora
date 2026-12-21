@@ -9,7 +9,7 @@ RUN dnf update -y
 # Enable COPR repos for FreeIPA with ahdapa integration
 RUN dnf install -y 'dnf-command(copr)' \
     && dnf copr enable -y abbra/rust-deps \
-    && dnf copr enable -y abbra/modrnizer-darc
+    && dnf copr enable -y abbra/pqc
 
 RUN dnf install -y \
     sudo \
@@ -26,7 +26,7 @@ RUN dnf install -y \
     `# Packages required by dev-evn.sh script` \
     nc \
     nodejs \
-    `# FreeIPA packages (from COPR abbra/modrnizer-darc)` \
+    `# FreeIPA packages (from COPR abbra/pqc)` \
     freeipa-server \
     python3-libselinux \
     freeipa-server-dns \

@@ -1,7 +1,7 @@
 ---
 # Configure ahdapa for WebUI development.
 #
-# Prerequisites: FreeIPA installed from COPR abbra/modrnizer-darc.
+# Prerequisites: FreeIPA installed from COPR abbra/pqc.
 # That COPR provides a modified freeipa-server that sets up ahdapa
 # during ipa-server-install (binary, config, keytab, systemd service,
 # Apache reverse proxy).  This playbook only adds the pieces specific

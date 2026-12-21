@@ -46,7 +46,7 @@ dev-env.sh -C
 
 ## Deploying ahdapa (OAuth2/OIDC IdP)
 
-The development environment includes [ahdapa](https://forge.fedoraproject.org/freeipa/ahdapa), a stateless OAuth 2.0 / OpenID Connect Identity Provider for FreeIPA. Ahdapa is installed automatically as part of the `freeipa-server` package from the [COPR repo `abbra/modrnizer-darc`](https://copr.fedorainfracloud.org/coprs/abbra/modrnizer-darc/) and configured during `ipa-server-install`.
+The development environment includes [ahdapa](https://forge.fedoraproject.org/freeipa/ahdapa), a stateless OAuth 2.0 / OpenID Connect Identity Provider for FreeIPA. Ahdapa is installed automatically as part of the `freeipa-server` package from the [COPR repo `abbra/pqc`](https://copr.fedorainfracloud.org/coprs/abbra/pqc/) and configured during `ipa-server-install`.
 
 After the container is built and IPA is deployed, run the ahdapa configuration playbook to set up the WebUI-specific pieces (devadmin user, OAuth2 client, OIDC bridge):
 
