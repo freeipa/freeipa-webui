@@ -13,7 +13,7 @@ Both are optional. On startup, the webui probes `GET /idp/api/auth/info`. If ahd
 
 ## Architecture
 
-In a co-deployed setup, ahdapa runs as a systemd service on the same host as FreeIPA. Apache reverse-proxies requests under `/idp/` to the ahdapa process. The OIDC bridge (`oidc-bridge.py`) adds a `/ipa/session/login_oidc` endpoint that bridges the OAuth2 world and FreeIPA's native session mechanism.
+In a co-deployed setup, ahdapa runs as a systemd service on the same host as FreeIPA. Apache reverse-proxies requests under `/idp/` to the ahdapa process. FreeIPA's native `/ipa/session/login_oidc` endpoint bridges the OAuth2 world and FreeIPA's session mechanism.
 
 ```mermaid
 graph TB
@@ -25,7 +25,7 @@ graph TB
         direction TB
         IPA_PATH["/ipa/*"]
         IDP_PATH["/idp/*"]
-        BRIDGE["/ipa/session/login_oidc<br/>(OIDC bridge — Python)"]
+        BRIDGE["/ipa/session/login_oidc<br/>(FreeIPA login_oidc)"]
     end
 
     subgraph "FreeIPA Server"
@@ -57,7 +57,7 @@ graph TB
 
 ## OIDC login flow
 
-Instead of authenticating directly against FreeIPA (via `login_password` or Kerberos), the webui delegates authentication to ahdapa through a standard OAuth2 flow. The webui redirects the browser to ahdapa's authorize endpoint, where the user authenticates — either via ahdapa's login form, SPNEGO, or an existing session cookie. After successful authentication, ahdapa redirects back to the webui with an authorization code, which the webui exchanges for an IPA session through the OIDC bridge.
+Instead of authenticating directly against FreeIPA (via `login_password` or Kerberos), the webui delegates authentication to ahdapa through a standard OAuth2 flow. The webui redirects the browser to ahdapa's authorize endpoint, where the user authenticates — either via ahdapa's login form, SPNEGO, or an existing session cookie. After successful authentication, ahdapa redirects back to the webui with an authorization code, which the webui exchanges for an IPA session through FreeIPA's `login_oidc` endpoint.
 
 The flow uses **Authorization Code + PKCE** (Proof Key for Code Exchange), which is the recommended OAuth2 grant for single-page applications:
 
@@ -66,7 +66,7 @@ sequenceDiagram
     actor User
     participant SPA as Modern WebUI<br/>(React SPA)
     participant Apache as Apache<br/>Reverse Proxy
-    participant Bridge as OIDC Bridge<br/>(/ipa/session/login_oidc)
+    participant Bridge as FreeIPA login_oidc<br/>(/ipa/session/login_oidc)
     participant Ahdapa as Ahdapa<br/>(OAuth2/OIDC IdP)
     participant IPA as FreeIPA<br/>(JSON-RPC)
 
@@ -119,14 +119,16 @@ sequenceDiagram
     Note over SPA: loggedInUser set → render main app
 ```
 
-### The OIDC bridge
+### The login_oidc endpoint
 
-The OIDC bridge (`oidc-bridge.py`) bridges the gap between the OAuth2 world and FreeIPA's native session mechanism. FreeIPA's httpd doesn't natively speak OAuth2, so the bridge adds a `/ipa/session/login_oidc` endpoint that:
+FreeIPA's `/ipa/session/login_oidc` endpoint (shipped by the `freeipa-server` build from COPR `abbra/pqc`) bridges the gap between the OAuth2 world and FreeIPA's session mechanism. It:
 
 - Accepts the authorization code and PKCE verifier from the browser
 - Exchanges them with ahdapa's token endpoint for an access token
 - Uses the access token to identify the user
 - Creates a standard FreeIPA session (the same cookies that `login_password` would set)
+
+Its `GET` response advertises the legacy UI (`/ipa/ui/`) as `redirect_uri`; the modern webui sends its own root (`/ipa/modern-ui/`) instead, which the endpoint and the registered client both accept.
 
 After this, the webui operates normally — all IPA API calls use the standard session cookie. Ahdapa is only involved during authentication.
 
@@ -193,8 +195,7 @@ Because the webui uses React StrictMode (which double-invokes effects and state 
 | `src/AppLayout.tsx` | Logout handler (destroys both IPA and ahdapa sessions) |
 | `src/services/rpcAhdapa.ts` | RTK Query base API with SPNEGO negotiation |
 | `src/store/Ahdapa/ahdapa-slice.ts` | Redux state for ahdapa availability |
-| `developer/oidc-bridge.py` | Exchanges authorization codes for IPA sessions |
-| `developer/deploy-ahdapa.yml` | Ansible playbook for WebUI-specific ahdapa config (devadmin, OIDC bridge) |
+| `developer/deploy-ahdapa.yml` | Ansible playbook for WebUI-specific ahdapa config (devadmin and its ahdapa admin role) |
 
 ## Known limitations
 

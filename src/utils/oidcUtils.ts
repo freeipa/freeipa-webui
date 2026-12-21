@@ -41,7 +41,7 @@ export async function initiateOidcLogin(config: OidcConfig): Promise<void> {
   const params = new URLSearchParams({
     response_type: "code",
     client_id: config.client_id,
-    redirect_uri: config.redirect_uri,
+    redirect_uri: getOidcRedirectUri(),
     scope: config.scopes,
     state: state,
     code_challenge: codeChallenge,
@@ -69,13 +69,11 @@ export function takeOidcCodeVerifier(
   return { verifier: codeVerifier };
 }
 
+// IPA's login_oidc config returns the legacy UI (/ipa/ui/) as redirect_uri;
+// the modern UI root is also registered and accepted. Redirect URIs are
+// compared exactly, so the trailing slash is required (BASE_URL lacks it).
 export function getOidcRedirectUri(): string {
-  return (
-    window.location.protocol +
-    "//" +
-    window.location.host +
-    window.location.pathname
-  );
+  return window.location.origin + import.meta.env.BASE_URL.replace(/\/?$/, "/");
 }
 
 export function getOidcCallbackParams(): {
