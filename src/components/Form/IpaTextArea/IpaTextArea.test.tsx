@@ -136,4 +136,32 @@ describe("IpaTextArea Component", () => {
 
     expect(textArea).toHaveAttribute("readonly");
   });
+
+  it("shows an error when a validation rule fails", async () => {
+    render(
+      <IpaTextArea
+        {...defaultProps}
+        readOnly={false}
+        rules={[
+          {
+            id: "no-spaces",
+            message: "Leading and trailing spaces are not allowed",
+            validate: (v: string) => v === v.trim(),
+          },
+        ]}
+      />
+    );
+    const textArea = screen.getByLabelText("customipatextarea");
+    expect(textArea.tagName).toBe("TEXTAREA");
+    expect(textArea).toHaveAttribute("aria-invalid", "false");
+
+    await act(async () => {
+      fireEvent.change(textArea, { target: { value: " bad value " } });
+    });
+
+    expect(textArea).toHaveAttribute("aria-invalid", "true");
+    expect(
+      screen.getByText("Leading and trailing spaces are not allowed")
+    ).toBeInTheDocument();
+  });
 });

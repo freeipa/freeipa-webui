@@ -23,7 +23,7 @@ import PopoverWithIconLayout from "../layouts/PopoverWithIconLayout";
 // Modals
 import PrincipalAliasMultiTextBox from "../Form/PrincipalAliasMultiTextBox";
 // Utils
-import { asRecord } from "../../utils/hostUtils";
+import { asRecord, descriptionRules } from "../../utils/hostUtils";
 // Hooks
 import useUpdateRoute from "src/hooks/useUpdateRoute";
 
@@ -126,6 +126,7 @@ const HostSettings = (props: PropsToHostSettings) => {
                 onChange={recordOnChange}
                 objectName="host"
                 metadata={props.metadata}
+                rules={descriptionRules}
               />
             </FormGroup>
             <FormGroup label="Class" fieldId="userclass">
