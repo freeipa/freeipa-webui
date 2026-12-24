@@ -12,13 +12,15 @@ import {
 import { API_VERSION_BACKUP } from "../utils/utils";
 import {
   cnType,
+  Domain,
   TopologySegment,
   TopologySuffix,
 } from "src/utils/datatypes/globalDataTypes";
 import { apiToTopologySuffix } from "src/utils/topologyUtils";
 
 /**
- * Topology-related endpoints: findTopologyFullDataQuery, getTopologySuffixesFullData, getIpaServersFullData
+ * Topology-related endpoints: findTopologyFullDataQuery, getTopologySuffixesFullData, getIpaServersFullData,
+ *   domainLevelGet, domainLevelSet
  *
  * API commands:
  * - topologysuffix_find: https://freeipa.readthedocs.io/en/latest/api/topologysuffix_find.html
@@ -26,6 +28,8 @@ import { apiToTopologySuffix } from "src/utils/topologyUtils";
  * - topologysegment_find: https://freeipa.readthedocs.io/en/latest/api/topologysegment_find.html
  * - server_find: https://freeipa.readthedocs.io/en/latest/api/server_find.html
  * - server_show: https://freeipa.readthedocs.io/en/latest/api/server_show.html
+ * - domainlevel_get: https://freeipa.readthedocs.io/en/latest/api/domainlevel_get.html
+ * - domainlevel_set: https://freeipa.readthedocs.io/en/latest/api/domainlevel_set.html
  */
 
 interface TopologyFullDataPayload {
@@ -265,6 +269,30 @@ const extendedApi = api.injectEndpoints({
           : { error: showResult.error as FetchBaseQueryError };
       },
     }),
+    /**
+     * Get the current domain level via `domainlevel_get`
+     */
+    domainLevelGet: build.query<Domain, void>({
+      query: () =>
+        getCommand({
+          method: "domainlevel_get",
+          params: [[], { version: API_VERSION_BACKUP }],
+        }),
+      // `result` is the bare level number, not an object
+      transformResponse: (response: FindRPCResponse) => ({
+        level: response.result.result as unknown as number,
+      }),
+    }),
+    /**
+     * Set the domain level via `domainlevel_set`
+     */
+    domainLevelSet: build.mutation<FindRPCResponse, number>({
+      query: (ipadomainlevel) =>
+        getCommand({
+          method: "domainlevel_set",
+          params: [[ipadomainlevel], { version: API_VERSION_BACKUP }],
+        }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -274,4 +302,6 @@ export const {
   useGetTopologySuffixesFullDataQuery,
   useTopologySuffixShowQuery,
   useGetIpaServersFullDataQuery,
+  useDomainLevelGetQuery,
+  useDomainLevelSetMutation,
 } = extendedApi;

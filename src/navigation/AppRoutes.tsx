@@ -79,6 +79,7 @@ import TopologyGraph from "src/pages/Topology/TopologyGraph";
 import TopologySuffixes from "src/pages/Topology/TopologySuffixes";
 import TopologySuffixesTabs from "src/pages/Topology/TopologySuffixesTabs";
 import IpaServers from "src/pages/Topology/IpaServers";
+import DomainLevel from "src/pages/Topology/DomainLevel";
 import OtpTokensTabs from "src/pages/OtpTokens/OtpTokensTabs";
 import Roles from "src/pages/Roles/Roles";
 import RolesTabs from "src/pages/Roles/RolesTabs";
@@ -583,6 +584,9 @@ export const AppRoutes = (): React.ReactElement => {
             </Route>
             <Route path="ipa-servers">
               <Route path="" element={<IpaServers />} />
+            </Route>
+            <Route path="domain-level">
+              <Route path="" element={<DomainLevel />} />
             </Route>
             <Route path="roles">
               <Route path="" element={<Roles />} />
