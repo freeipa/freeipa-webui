@@ -1340,6 +1340,10 @@ export interface TopologySuffix {
   dn: string;
 }
 
+export interface Domain {
+  level: number;
+}
+
 export interface IpaServer {
   cn: string;
   iparepltopomanagedsuffix: string[];
