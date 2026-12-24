@@ -211,6 +211,23 @@ export const getBatchCommand = (commandData: Command[], apiVersion: string) => {
   return payloadBatchParams;
 };
 
+const rawBaseQuery = fetchBaseQuery({ baseUrl: "/" }); // TODO: Global settings!
+
+// Ahdapa (/idp/*) authenticates via SPNEGO: on 401, negotiate once and retry.
+const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) => {
+  let result = await rawBaseQuery(args, api, extraOptions);
+  const url = typeof args === "string" ? args : args.url;
+  if (result.error?.status === 401 && url.startsWith("/idp/")) {
+    const negotiate = await rawBaseQuery(
+      { url: "/idp/api/auth/negotiate", credentials: "include" },
+      api,
+      extraOptions
+    );
+    if (!negotiate.error) result = await rawBaseQuery(args, api, extraOptions);
+  }
+  return result;
+};
+
 // Endpoints that will be called from anywhere in the application.
 // Two types:
 //   - Queries: https://redux-toolkit.js.org/rtk-query/usage/queries
@@ -220,7 +237,7 @@ export const getBatchCommand = (commandData: Command[], apiVersion: string) => {
 //   endpoint (e.g: `gettingUser`)
 export const api = createApi({
   reducerPath: "api",
-  baseQuery: fetchBaseQuery({ baseUrl: "/" }), // TODO: Global settings!
+  baseQuery,
   // We want to always refetch, because we've managed to mess up
   // the caching logic and this is easier than fixing it :)
   keepUnusedDataFor: 0,

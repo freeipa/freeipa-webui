@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import globalReducer from "./Global/global-slice";
 import { api } from "../services/rpc";
+import ahdapaReducer from "./Ahdapa/ahdapa-slice";
 import routesReducer from "./Global/routes-slice";
 import alertsReducer from "./Global/alerts-slice";
 import contextualHelpReducer from "./Global/contextual-help-slice";
@@ -11,6 +12,7 @@ export const setupStore = () => {
     reducer: {
       api: api.reducer,
       global: globalReducer,
+      ahdapa: ahdapaReducer,
       routes: routesReducer,
       alerts: alertsReducer,
       contextualHelp: contextualHelpReducer,
