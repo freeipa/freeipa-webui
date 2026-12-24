@@ -2,6 +2,16 @@
 import { Host } from "src/utils/datatypes/globalDataTypes";
 // Utils
 import { convertApiObj } from "src/utils/ipaObjectUtils";
+import { RuleProps } from "src/components/layouts/InputWithValidation";
+
+// The server rejects 'description' values with leading/trailing whitespace
+export const descriptionRules: RuleProps[] = [
+  {
+    id: "no-leading-trailing-spaces",
+    message: "Leading and trailing spaces are not allowed",
+    validate: (value: string) => value === value.trim(),
+  },
+];
 
 // Parse the 'textInputField' data into expected data type
 // - TODO: Adapt it to work with many types of data

@@ -4,6 +4,7 @@ import {
   FormHelperText,
   HelperText,
   HelperTextItem,
+  TextArea,
   TextInput,
 } from "@patternfly/react-core";
 import type {
@@ -35,6 +36,7 @@ interface InputWithValidationProps {
   rules: Array<RuleProps>;
   showAlways?: boolean; // if true, show helper text even if value is empty
   type?: TextInputProps["type"];
+  isTextArea?: boolean; // render a TextArea instead of a TextInput
 }
 
 const InputWithValidation = (props: InputWithValidationProps) => {
@@ -70,22 +72,34 @@ const InputWithValidation = (props: InputWithValidationProps) => {
     ? ruleStates.some((s) => s.state === "error")
     : false;
 
+  const commonProps = {
+    "data-cy": props.dataCy,
+    id: props.id,
+    name: props.name,
+    value: props.value,
+    isRequired: props.isRequired,
+    isDisabled: props.isDisabled,
+    "aria-label": props.name,
+    placeholder: props.placeholder,
+    "aria-describedby": nonSuccessRuleIds.join(" "),
+    "aria-invalid": ariaInvalid,
+  };
+
   return (
     <>
-      <TextInput
-        data-cy={props.dataCy}
-        id={props.id}
-        name={props.name}
-        value={props.value}
-        type={props.type || "text"}
-        isRequired={props.isRequired}
-        isDisabled={props.isDisabled}
-        aria-label={props.name}
-        placeholder={props.placeholder}
-        aria-describedby={nonSuccessRuleIds.join(" ")}
-        aria-invalid={ariaInvalid}
-        onChange={(_event, value) => props.onChange(value)}
-      />
+      {props.isTextArea ? (
+        <TextArea
+          {...commonProps}
+          onChange={(_event, value) => props.onChange(value)}
+          autoResize
+        />
+      ) : (
+        <TextInput
+          {...commonProps}
+          type={props.type || "text"}
+          onChange={(_event, value) => props.onChange(value)}
+        />
+      )}
       {(props.value || props.showAlways) && (
         <FormHelperText>
           <HelperText component="ul">

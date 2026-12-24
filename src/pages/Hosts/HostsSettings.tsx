@@ -41,6 +41,7 @@ import AllowedRetrieveKeytab from "src/components/HostsSections/AllowedRetrieveK
 import AllowedCreateKeytab from "src/components/HostsSections/AllowedCreateKeytab";
 // RPC
 import { ErrorResult } from "src/services/rpc";
+import { descriptionRules } from "src/utils/hostUtils";
 import {
   useSaveHostMutation,
   useAutoMemberRebuildHostsMutation,
@@ -293,6 +294,10 @@ const HostsSettings = (props: PropsToHostsSettings) => {
     setIsKebabOpen(!isKebabOpen);
   };
 
+  const isDescriptionValid = descriptionRules.every((rule) =>
+    rule.validate(props.host.description ?? "")
+  );
+
   // 'Save' handler method
   const onSave = () => {
     const modifiedValues = props.modifiedValues();
@@ -389,7 +394,7 @@ const HostsSettings = (props: PropsToHostsSettings) => {
         <Button
           data-cy="hosts-tab-settings-button-save"
           variant="primary"
-          isDisabled={!props.isModified || isSaving}
+          isDisabled={!props.isModified || isSaving || !isDescriptionValid}
           onClick={onSave}
           isLoading={isSaving}
           spinnerAriaValueText="Saving"
