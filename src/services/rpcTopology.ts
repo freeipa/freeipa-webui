@@ -18,7 +18,7 @@ import {
 import { apiToTopologySuffix } from "src/utils/topologyUtils";
 
 /**
- * Topology-related endpoints: findTopologyFullDataQuery, getTopologySuffixesFullData, getIpaServersFullData
+ * Topology-related endpoints: findTopologyFullDataQuery, getTopologySuffixesFullData, getIpaServersFullData, getServerRoles
  *
  * API commands:
  * - topologysuffix_find: https://freeipa.readthedocs.io/en/latest/api/topologysuffix_find.html
@@ -26,6 +26,7 @@ import { apiToTopologySuffix } from "src/utils/topologyUtils";
  * - topologysegment_find: https://freeipa.readthedocs.io/en/latest/api/topologysegment_find.html
  * - server_find: https://freeipa.readthedocs.io/en/latest/api/server_find.html
  * - server_show: https://freeipa.readthedocs.io/en/latest/api/server_show.html
+ * - server_role_find: https://freeipa.readthedocs.io/en/latest/api/server_role_find.html
  */
 
 interface TopologyFullDataPayload {
@@ -53,6 +54,12 @@ interface IpaServersFullDataPayload {
   sizelimit: number;
   startIdx: number;
   stopIdx: number;
+}
+
+interface ServerRolesPayload {
+  apiVersion?: string;
+  sizelimit: number;
+  role?: string; // Only rows for this role (`role_servrole` option)
 }
 
 const extendedApi = api.injectEndpoints({
@@ -265,6 +272,26 @@ const extendedApi = api.injectEndpoints({
           : { error: showResult.error as FetchBaseQueryError };
       },
     }),
+    /**
+     * List server roles. Single `server_role_find` call: it already returns
+     * full rows and `server_role_show` needs a server+role pair, so the page
+     * paginates client-side. It returns nothing when given search criteria,
+     * so the page also filters client-side.
+     */
+    getServerRoles: build.query<FindRPCResponse, ServerRolesPayload>({
+      query: ({ apiVersion, sizelimit, role }) =>
+        getCommandNoVersion({
+          method: "server_role_find",
+          params: [
+            [],
+            {
+              sizelimit,
+              version: apiVersion || API_VERSION_BACKUP,
+              ...(role !== undefined && { role_servrole: role }),
+            },
+          ],
+        }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -274,4 +301,5 @@ export const {
   useGetTopologySuffixesFullDataQuery,
   useTopologySuffixShowQuery,
   useGetIpaServersFullDataQuery,
+  useGetServerRolesQuery,
 } = extendedApi;
