@@ -99,6 +99,7 @@ const AppLayout = () => {
     <Dropdown
       data-cy="toolbar-dropdown"
       onSelect={onDropdownSelect}
+      onOpenChange={(isOpen) => setIsDropdownOpen(isOpen)}
       popperProps={{ position: "right" }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle
