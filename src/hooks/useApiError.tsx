@@ -44,8 +44,10 @@ const useApiError = (errors: ApiError[]) => {
   };
 
   // - Remove all errors
+  // Keep the same array when already empty so React skips the re-render;
+  // pages call clear() from effects that would otherwise loop while fetching
   const clear = () => {
-    setErrorsList([]);
+    setErrorsList((prev) => (prev.length === 0 ? prev : []));
   };
 
   // Get all errors

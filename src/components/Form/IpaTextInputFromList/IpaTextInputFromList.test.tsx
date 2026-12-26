@@ -85,6 +85,12 @@ describe("IpaTextInputFromList Component", () => {
     expect(mockOnRemove).toHaveBeenCalled();
   });
 
+  it("should hide the Add and Delete buttons when hideButtons is set", () => {
+    render(<IpaTextInputFromList {...defaultProps} hideButtons />);
+    expect(screen.getAllByRole("textbox")).toHaveLength(2);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it("should render the component with the correct number of elements", () => {
     render(<IpaTextInputFromList {...defaultProps} />);
     expect(screen.getAllByRole("textbox")).toHaveLength(2);

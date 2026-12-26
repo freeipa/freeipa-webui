@@ -1343,7 +1343,7 @@ export interface TopologySuffix {
 export interface IpaServer {
   cn: string;
   iparepltopomanagedsuffix: string[];
-  iparepltopomanagedsuffix_topologysuffix: TopologySuffix[];
+  iparepltopomanagedsuffix_topologysuffix: string[];
   ipamindomainlevel: number; // Minimum value: -2147483648 | Maximum value: 2147483647
   ipamaxdomainlevel: number; // Minimum value: -2147483648 | Maximum value: 2147483647
   ipalocation_location: string; // Type: DNSName
