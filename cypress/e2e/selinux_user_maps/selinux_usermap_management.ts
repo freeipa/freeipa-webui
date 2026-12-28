@@ -31,6 +31,47 @@ Given("selinux user map {string} is disabled", (mapName: string) => {
   cy.ipa({ command: "selinuxusermap-disable", name: mapName });
 });
 
+Given(
+  "I have user {string} in selinux user map {string}",
+  (user: string, mapName: string) => {
+    cy.ipa({
+      command: "selinuxusermap-add-user",
+      name: mapName,
+      specificOptions: `--users=${user}`,
+    });
+  }
+);
+
+Given(
+  "I have host {string} in selinux user map {string}",
+  (host: string, mapName: string) => {
+    cy.ipa({
+      command: "selinuxusermap-add-host",
+      name: mapName,
+      specificOptions: `--hosts=${host}`,
+    });
+  }
+);
+
+Given(
+  "selinux user map {string} has hbac rule {string}",
+  (mapName: string, hbacRule: string) => {
+    cy.ipa({
+      command: "selinuxusermap-mod",
+      name: mapName,
+      specificOptions: `--hbacrule=${hbacRule}`,
+    });
+  }
+);
+
+Given("selinux user map {string} applies to anyone", (mapName: string) => {
+  cy.ipa({
+    command: "selinuxusermap-mod",
+    name: mapName,
+    specificOptions: "--usercat=all",
+  });
+});
+
 // 'cy.ipa' always passes a positional argument and config-mod takes none.
 const setSelinuxUserMapOrder = (order: string) =>
   cy.exec(`${IPA_PREFIX} config-mod --ipaselinuxusermaporder='${order}'`);
