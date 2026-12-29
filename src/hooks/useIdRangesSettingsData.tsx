@@ -31,7 +31,13 @@ const useIdRangesSettingsData = (idRangeId: string): IdRangesSettingsData => {
   const [idRange, setIdRange] = React.useState<Partial<IdRange>>({});
 
   React.useEffect(() => {
-    if (idRangeData && !idRangeDetails.isFetching) {
+    if (
+      idRangeData &&
+      !idRangeDetails.isFetching &&
+      "result" in idRangeData &&
+      idRangeData.result !== null &&
+      "result" in idRangeData.result
+    ) {
       const rangeData: IdRange = apiToIdRange(idRangeData.result.result);
       setIdRange(rangeData);
     }
